@@ -1,39 +1,46 @@
-const navToggle = document.querySelector("[data-nav-toggle]");
-const nav = document.querySelector("[data-nav]");
-const header = document.querySelector("[data-header]");
-const navLinks = [...document.querySelectorAll(".site-nav a")];
-const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
+const nav = document.querySelector("#site-nav");
+const toggle = document.querySelector("[aria-controls='site-nav']");
+const header = document.querySelector("header");
+const links = [...nav.querySelectorAll("a")];
+const sections = links.map(link => document.querySelector(link.hash));
 
-navToggle?.addEventListener("click", () => {
-  const isOpen = nav?.classList.toggle("open");
-  document.body.classList.toggle("nav-open", Boolean(isOpen));
-  navToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+function showMenu(open) {
+  nav.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+toggle.hidden = false;
+document.documentElement.classList.add("js");
+toggle.addEventListener("click", () => showMenu(!nav.classList.contains("open")));
+document.addEventListener("click", event => {
+  if (!toggle.contains(event.target)) showMenu(false);
 });
-
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    nav?.classList.remove("open");
-    document.body.classList.remove("nav-open");
-    navToggle?.setAttribute("aria-expanded", "false");
-  });
+document.addEventListener("focusin", event => {
+  if (!toggle.contains(event.target) && !nav.contains(event.target)) showMenu(false);
 });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    showMenu(false);
+    toggle.focus();
+  }
+});
+matchMedia("(max-width: 940px)").addEventListener("change", () => showMenu(false));
 
-const setActiveLink = () => {
-  const offset = (header?.offsetHeight ?? 0) + 80;
-  let activeId = sections[0]?.id;
-
-  sections.forEach((section) => {
-    if (section.getBoundingClientRect().top <= offset) {
-      activeId = section.id;
-    }
+function highlightSection() {
+  const threshold = header.offsetHeight + 90;
+  let active = 0;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= threshold) active = index;
   });
-
-  navLinks.forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) {
+    active = links.length - 1;
+  }
+  links.forEach((link, i) => {
+    if (i === active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   });
-};
-
-setActiveLink();
-window.addEventListener("scroll", setActiveLink, { passive: true });
+}
+window.addEventListener("scroll", highlightSection, { passive: true });
+window.addEventListener("resize", highlightSection);
+highlightSection();

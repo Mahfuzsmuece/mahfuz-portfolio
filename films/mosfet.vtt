@@ -1,0 +1,254 @@
+WEBVTT
+
+00:00:00.292 --> 00:00:03.437 line:-3
+At Bell Labs, Mohamed Atalla
+and Dawon Kahng
+
+00:00:03.437 --> 00:00:05.642 line:-3
+built the first working MOSFET.
+
+00:00:06.667 --> 00:00:08.942 line:-3
+They presented it in nineteen sixty.
+
+00:00:08.942 --> 00:00:11.092 line:-3
+Here's how an early design looked.
+
+00:00:12.250 --> 00:00:14.975 line:-3
+A metal gate sits above
+an oxide insulator.
+
+00:00:14.975 --> 00:00:17.611 line:-3
+Underneath lies silicon,
+the semiconductor.
+
+00:00:18.250 --> 00:00:19.995 line:-3
+The gate acts like a switch.
+
+00:00:19.995 --> 00:00:23.610 line:-3
+Its electric field controls current
+without touching the channel.
+
+00:00:24.250 --> 00:00:27.915 line:-3
+In this p-channel device,
+two p-type regions sit apart.
+
+00:00:27.915 --> 00:00:29.650 line:-3
+Very little current flows.
+
+00:00:30.250 --> 00:00:33.395 line:-3
+Lower the gate voltage
+far enough below the source,
+
+00:00:33.395 --> 00:00:35.654 line:-3
+and holes gather beneath the oxide.
+
+00:00:36.292 --> 00:00:39.827 line:-3
+With the drain at a lower voltage,
+holes flow toward it.
+
+00:00:39.827 --> 00:00:41.642 line:-3
+How do we build that switch?
+
+00:00:42.292 --> 00:00:45.727 line:-3
+We start with a four-inch wafer
+of n-type silicon.
+
+00:00:45.727 --> 00:00:47.596 line:-3
+Notice the two flat edges.
+
+00:00:48.250 --> 00:00:51.235 line:-3
+In a hot furnace,
+steam reacts with silicon
+
+00:00:51.235 --> 00:00:53.648 line:-3
+to grow a layer of silicon dioxide.
+
+00:00:54.667 --> 00:00:56.622 line:-3
+We spin the wafer to spread
+
+00:00:56.622 --> 00:00:59.100 line:-3
+a light-sensitive coating
+called photoresist.
+
+00:01:00.708 --> 00:01:02.713 line:-3
+Two openings in the first mask
+
+00:01:02.713 --> 00:01:05.007 line:-3
+let light reach the resist underneath.
+
+00:01:06.500 --> 00:01:09.535 line:-3
+The developer washes away
+the exposed resist.
+
+00:01:09.535 --> 00:01:11.330 line:-3
+The oxide is still there.
+
+00:01:12.292 --> 00:01:14.327 line:-3
+Now we etch through that oxide
+
+00:01:14.327 --> 00:01:16.327 line:-3
+and strip the remaining resist,
+
+00:01:16.327 --> 00:01:17.630 line:-3
+exposing bare silicon.
+
+00:01:18.292 --> 00:01:20.457 line:-3
+A thin coating supplies boron.
+
+00:01:20.457 --> 00:01:23.647 line:-3
+It covers the oxide
+and reaches into both windows.
+
+00:01:24.250 --> 00:01:27.425 line:-3
+Heat lets boron diffuse
+into the exposed silicon.
+
+00:01:27.425 --> 00:01:29.657 line:-3
+The thick oxide protects the middle.
+
+00:01:30.250 --> 00:01:31.595 line:-3
+We remove the coating.
+
+00:01:31.595 --> 00:01:32.935 line:-3
+A second heat treatment
+
+00:01:32.935 --> 00:01:35.622 line:-3
+spreads the boron deeper as oxide regrows.
+
+00:01:36.375 --> 00:01:38.630 line:-3
+These two regions are now p-type.
+
+00:01:38.630 --> 00:01:41.444 line:-3
+Between them, the silicon is still n-type.
+
+00:01:42.292 --> 00:01:45.387 line:-3
+The second mask lines up
+a wide gate opening
+
+00:01:45.387 --> 00:01:47.616 line:-3
+between two smaller contact openings.
+
+00:01:48.625 --> 00:01:51.460 line:-3
+We etch the oxide in all three openings.
+
+00:01:51.460 --> 00:01:53.105 line:-3
+Watch what happens next.
+
+00:01:54.333 --> 00:01:56.588 line:-3
+A much thinner oxide grows here.
+
+00:01:56.588 --> 00:01:59.579 line:-3
+Our target is
+seventy to ninety nanometers.
+
+00:02:00.250 --> 00:02:03.885 line:-3
+This time, the mask exposes
+just the two outer windows.
+
+00:02:03.885 --> 00:02:05.621 line:-3
+The gate stays protected.
+
+00:02:06.292 --> 00:02:08.767 line:-3
+Etching uncovers the source and drain.
+
+00:02:08.767 --> 00:02:11.644 line:-3
+The thin oxide in the middle stays intact.
+
+00:02:12.250 --> 00:02:15.315 line:-3
+Inside the chamber,
+ions strike a metal target,
+
+00:02:15.315 --> 00:02:17.644 line:-3
+releasing atoms that coat the wafer.
+
+00:02:18.250 --> 00:02:20.815 line:-3
+For now, a single aluminum alloy film
+
+00:02:20.815 --> 00:02:23.626 line:-3
+covers the surface
+and connects both contacts.
+
+00:02:24.333 --> 00:02:27.628 line:-3
+The fourth mask defines
+three separate metal paths,
+
+00:02:27.628 --> 00:02:29.575 line:-3
+each leading to a probe pad.
+
+00:02:30.292 --> 00:02:32.737 line:-3
+We etch away the unprotected metal,
+
+00:02:32.737 --> 00:02:33.907 line:-3
+then strip the resist.
+
+00:02:33.907 --> 00:02:35.643 line:-3
+Three electrodes remain.
+
+00:02:36.375 --> 00:02:39.310 line:-3
+The outer pads lead
+to the source and drain.
+
+00:02:39.310 --> 00:02:41.462 line:-3
+The center pad controls the gate.
+
+00:02:42.583 --> 00:02:43.698 line:-3
+We heat the wafer
+
+00:02:43.698 --> 00:02:47.230 line:-3
+to three hundred and fifty degrees Celsius
+for twenty minutes.
+
+00:02:48.625 --> 00:02:49.810 line:-3
+Under a microscope,
+
+00:02:49.810 --> 00:02:53.137 line:-3
+we lower the probe tips
+onto the three metal pads.
+
+00:02:54.250 --> 00:02:55.435 line:-3
+Here's the result.
+
+00:02:55.435 --> 00:02:58.095 line:-3
+Three metal pads
+let us test the transistor
+
+00:02:58.095 --> 00:02:59.645 line:-3
+directly on the wafer.
+
+00:03:00.292 --> 00:03:03.127 line:-3
+In this example,
+we sweep the drain voltage
+
+00:03:03.127 --> 00:03:05.601 line:-3
+and repeat at different gate voltages.
+
+00:03:06.292 --> 00:03:08.757 line:-3
+Each curve rises, then nearly levels off.
+
+00:03:08.757 --> 00:03:11.588 line:-3
+A stronger gate drive
+lets more current through.
+
+00:03:12.250 --> 00:03:14.465 line:-3
+Pair two complementary transistors
+
+00:03:14.465 --> 00:03:17.622 line:-3
+and you can flip a zero to a one,
+or back again.
+
+00:03:18.500 --> 00:03:19.905 line:-3
+Intel's forty oh four
+
+00:03:19.905 --> 00:03:23.268 line:-3
+fit twenty-three hundred
+transistors on one chip.
+
+00:03:24.667 --> 00:03:27.582 line:-3
+Apple's M1 put sixteen billion transistors
+
+00:03:27.582 --> 00:03:29.111 line:-3
+to work in a laptop.
+
+00:03:31.375 --> 00:03:34.089 line:-3
+Would you like to fabricate
+your own MOSFET?

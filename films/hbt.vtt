@@ -1,0 +1,248 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.775 line:-3
+Shockley proposed a wider-gap emitter.
+
+00:00:02.775 --> 00:00:04.709 line:-3
+Kroemer explained why it worked.
+
+00:00:06.417 --> 00:00:09.252 line:-3
+Here’s a finished heterojunction
+bipolar transistor.
+
+00:00:09.252 --> 00:00:10.615 line:-3
+See that little square?
+
+00:00:12.333 --> 00:00:13.988 line:-3
+That’s the emitter contact.
+
+00:00:13.988 --> 00:00:16.586 line:-3
+Underneath, two different
+semiconductors meet.
+
+00:00:18.375 --> 00:00:21.020 line:-3
+The wide-gap emitter
+holds back most holes.
+
+00:00:21.020 --> 00:00:23.189 line:-3
+Electrons can still cross the base.
+
+00:00:25.375 --> 00:00:26.920 line:-3
+With no voltage applied,
+
+00:00:26.920 --> 00:00:28.538 line:-3
+the Fermi level is flat.
+
+00:00:30.292 --> 00:00:32.117 line:-3
+Now raise the base voltage.
+
+00:00:32.117 --> 00:00:34.678 line:-3
+See how the barrier for electrons drops?
+
+00:00:36.208 --> 00:00:38.643 line:-3
+Bring the collector
+above the base voltage.
+
+00:00:38.643 --> 00:00:41.241 line:-3
+The electric field sweeps electrons in.
+
+00:00:42.250 --> 00:00:44.285 line:-3
+So a small change in base current
+
+00:00:44.285 --> 00:00:47.305 line:-3
+controls a much larger change
+in collector current.
+
+00:00:48.583 --> 00:00:49.848 line:-3
+How do we build one?
+
+00:00:49.848 --> 00:00:52.679 line:-3
+We start with layers grown
+on indium phosphide.
+
+00:00:54.125 --> 00:00:56.190 line:-3
+First, a drop of photoresist.
+
+00:00:56.190 --> 00:00:59.680 line:-3
+As the sample spins, it
+spreads into a thin film.
+
+00:01:00.417 --> 00:01:02.392 line:-3
+See the dark square on the mask?
+
+00:01:02.392 --> 00:01:05.392 line:-3
+It shields the emitter area
+from ultraviolet light.
+
+00:01:06.250 --> 00:01:09.135 line:-3
+The developer washes away
+the exposed resist.
+
+00:01:09.135 --> 00:01:10.981 line:-3
+That leaves one small square.
+
+00:01:12.625 --> 00:01:15.360 line:-3
+A little oxygen plasma clears the residue.
+
+00:01:15.360 --> 00:01:16.982 line:-3
+Then we bake the resist.
+
+00:01:18.375 --> 00:01:21.180 line:-3
+The first etch removes
+the exposed cap layers.
+
+00:01:21.180 --> 00:01:22.809 line:-3
+Look under the pink square.
+
+00:01:24.500 --> 00:01:27.195 line:-3
+The next layer is
+just ten nanometers thick.
+
+00:01:27.195 --> 00:01:29.336 line:-3
+Etching through it reveals the base.
+
+00:01:30.542 --> 00:01:32.057 line:-3
+Once the resist comes off,
+
+00:01:32.057 --> 00:01:34.784 line:-3
+you can see the raised
+island we call a mesa.
+
+00:01:36.833 --> 00:01:38.748 line:-3
+As the stylus crosses that step,
+
+00:01:38.748 --> 00:01:40.977 line:-3
+we can measure how deep the etch went.
+
+00:01:42.208 --> 00:01:44.313 line:-3
+Now the surface has a step in it.
+
+00:01:44.313 --> 00:01:47.318 line:-3
+The next coat of resist
+has to cover both levels.
+
+00:01:48.542 --> 00:01:50.197 line:-3
+The second mask is wider.
+
+00:01:50.197 --> 00:01:52.920 line:-3
+That leaves room for a
+contact on the base.
+
+00:01:54.542 --> 00:01:56.937 line:-3
+After development, the protected area
+
+00:01:56.937 --> 00:01:58.812 line:-3
+extends well beyond the emitter.
+
+00:02:00.542 --> 00:02:02.967 line:-3
+We check the edges and clear the residue
+
+00:02:02.967 --> 00:02:04.382 line:-3
+before another short bake.
+
+00:02:06.375 --> 00:02:09.040 line:-3
+Outside that patch, we etch
+through the base
+
+00:02:09.040 --> 00:02:10.980 line:-3
+and collector to reach the subcollector.
+
+00:02:12.917 --> 00:02:14.362 line:-3
+Strip away the resist,
+
+00:02:14.362 --> 00:02:16.550 line:-3
+and you can see three separate levels.
+
+00:02:18.250 --> 00:02:21.075 line:-3
+This last coat of resist has
+a different job.
+
+00:02:21.075 --> 00:02:23.128 line:-3
+It’ll help us remove excess metal.
+
+00:02:24.708 --> 00:02:26.533 line:-3
+This time, light reaches the places
+
+00:02:26.533 --> 00:02:28.646 line:-3
+where we want the metal to stay.
+
+00:02:30.500 --> 00:02:32.695 line:-3
+The developer opens three windows.
+
+00:02:32.695 --> 00:02:34.501 line:-3
+Resist still separates them.
+
+00:02:36.417 --> 00:02:38.992 line:-3
+Inside the vacuum
+chamber, metal evaporates
+
+00:02:38.992 --> 00:02:40.992 line:-3
+and coats the sample above.
+
+00:02:42.667 --> 00:02:45.242 line:-3
+We put down twenty nanometers of titanium
+
+00:02:45.242 --> 00:02:46.767 line:-3
+to help the gold stick.
+
+00:02:48.417 --> 00:02:50.722 line:-3
+Then come two hundred nanometers of gold.
+
+00:02:50.722 --> 00:02:52.746 line:-3
+Some lands on the resist, too.
+
+00:02:54.500 --> 00:02:56.345 line:-3
+Acetone dissolves the resist,
+
+00:02:56.345 --> 00:02:58.752 line:-3
+and the metal on top lifts away with it.
+
+00:03:00.417 --> 00:03:02.092 line:-3
+There’s the emitter in the middle.
+
+00:03:02.092 --> 00:03:04.677 line:-3
+The base contact wraps around it
+from the left.
+
+00:03:06.708 --> 00:03:09.483 line:-3
+Can you spot that same
+shape under the microscope?
+
+00:03:09.483 --> 00:03:11.060 line:-3
+Look just left of center.
+
+00:03:12.958 --> 00:03:14.463 line:-3
+We lower three probes,
+
+00:03:14.463 --> 00:03:15.930 line:-3
+one for each contact.
+
+00:03:18.250 --> 00:03:21.215 line:-3
+We ground the emitter
+and sweep the collector voltage.
+
+00:03:21.215 --> 00:03:23.407 line:-3
+Each curve has its own base current.
+
+00:03:24.167 --> 00:03:27.242 line:-3
+On the top curve, 1.2
+milliamps at the base
+
+00:03:27.242 --> 00:03:29.572 line:-3
+gives us 28.5 at the collector.
+
+00:03:30.375 --> 00:03:31.990 line:-3
+Divide those two currents,
+
+00:03:31.990 --> 00:03:35.036 line:-3
+and the gain at that point
+is just under twenty-four.
+
+00:03:36.167 --> 00:03:38.972 line:-3
+A photodiode turns light into current.
+
+00:03:38.972 --> 00:03:41.720 line:-3
+An HBT can amplify that signal.
+
+00:03:43.000 --> 00:03:46.207 line:-3
+Would you like to fabricate your own HBT?

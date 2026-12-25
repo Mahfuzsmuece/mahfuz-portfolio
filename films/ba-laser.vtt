@@ -1,0 +1,251 @@
+WEBVTT
+
+00:00:00.208 --> 00:00:03.943 line:-3
+In 1962, Robert Hall’s team made
+a tiny crystal
+
+00:00:03.943 --> 00:00:05.734 line:-3
+of gallium arsenide lase.
+
+00:00:06.167 --> 00:00:09.602 line:-3
+In a broad-area laser, current flows
+through a wide stripe.
+
+00:00:09.602 --> 00:00:11.695 line:-3
+Light comes out here, at the edge.
+
+00:00:12.208 --> 00:00:14.243 line:-3
+These two faces act like mirrors.
+
+00:00:14.243 --> 00:00:17.304 line:-3
+Some light escapes. The
+rest makes another pass.
+
+00:00:18.250 --> 00:00:19.795 line:-3
+Where does the light come from?
+
+00:00:19.795 --> 00:00:23.626 line:-3
+In this design, five thin layers
+trap electrons and holes.
+
+00:00:25.250 --> 00:00:28.998 line:-3
+At zero bias, one Fermi
+level spans all five wells.
+
+00:00:30.292 --> 00:00:31.847 line:-3
+Apply a forward voltage.
+
+00:00:31.847 --> 00:00:35.400 line:-3
+Electrons and holes enter the
+wells from opposite sides.
+
+00:00:36.542 --> 00:00:38.817 line:-3
+Now one photon can trigger a second,
+
+00:00:38.817 --> 00:00:40.937 line:-3
+with the same energy and direction.
+
+00:00:42.208 --> 00:00:44.933 line:-3
+With every round trip,
+we lose a little light.
+
+00:00:44.933 --> 00:00:47.557 line:-3
+At threshold, the gain
+just makes up for it.
+
+00:00:48.708 --> 00:00:50.123 line:-3
+Now to fabrication.
+
+00:00:50.123 --> 00:00:52.872 line:-3
+The lab drawing uses gallium arsenide.
+
+00:00:54.167 --> 00:00:57.562 line:-3
+A drop of photoresist spreads
+across the spinning sample.
+
+00:00:57.562 --> 00:00:59.592 line:-3
+A short bake drives off solvent.
+
+00:01:00.250 --> 00:01:02.295 line:-3
+See those openings in the mask?
+
+00:01:02.295 --> 00:01:05.210 line:-3
+Ultraviolet light reaches
+the resist underneath.
+
+00:01:06.292 --> 00:01:08.807 line:-3
+The developer removes the exposed resist.
+
+00:01:08.807 --> 00:01:11.473 line:-3
+Those open lanes are where we want metal.
+
+00:01:12.375 --> 00:01:15.010 line:-3
+Even a thin residue can get in the way.
+
+00:01:15.010 --> 00:01:17.456 line:-3
+Oxygen plasma clears the openings.
+
+00:01:18.333 --> 00:01:21.558 line:-3
+Inside the vacuum chamber,
+metal vapor travels up
+
+00:01:21.558 --> 00:01:22.870 line:-3
+to the sample overhead.
+
+00:01:24.250 --> 00:01:26.335 line:-3
+Titanium helps the gold stick.
+
+00:01:26.335 --> 00:01:29.476 line:-3
+Both metals also land
+on top of the resist.
+
+00:01:30.333 --> 00:01:33.228 line:-3
+Acetone removes the
+resist and excess metal.
+
+00:01:33.228 --> 00:01:34.790 line:-3
+Only the stripes remain.
+
+00:01:36.458 --> 00:01:39.703 line:-3
+Before etching, we run a
+fine stylus across a stripe
+
+00:01:39.703 --> 00:01:40.779 line:-3
+to measure its height.
+
+00:01:42.208 --> 00:01:44.753 line:-3
+The gold protects the material beneath it.
+
+00:01:44.753 --> 00:01:47.414 line:-3
+The etch lowers the
+surface on either side.
+
+00:01:48.417 --> 00:01:51.262 line:-3
+We aimed for a hundred nanometers.
+
+00:01:51.262 --> 00:01:53.352 line:-3
+Here, we etched about 183.
+
+00:01:54.250 --> 00:01:57.315 line:-3
+For the next step, we turn
+the sample face down.
+
+00:01:57.315 --> 00:01:59.559 line:-3
+Wax holds it against a flat fixture.
+
+00:02:00.125 --> 00:02:03.220 line:-3
+We measure from the same
+reference at several points.
+
+00:02:03.220 --> 00:02:05.594 line:-3
+That tells us if the sample sits level.
+
+00:02:06.417 --> 00:02:08.732 line:-3
+Lapping removes material from the back.
+
+00:02:08.732 --> 00:02:11.373 line:-3
+We’re aiming for about half
+the starting thickness.
+
+00:02:12.667 --> 00:02:15.252 line:-3
+We rinse away the grit and dry the surface
+
+00:02:15.252 --> 00:02:16.960 line:-3
+before the next trip into vacuum.
+
+00:02:18.167 --> 00:02:21.362 line:-3
+Nickel, germanium and gold
+go down in six layers.
+
+00:02:21.362 --> 00:02:23.606 line:-3
+This contact covers the whole back.
+
+00:02:24.125 --> 00:02:26.390 line:-3
+Warming the fixture softens the wax.
+
+00:02:26.390 --> 00:02:29.461 line:-3
+Then we clean the sample
+and inspect both sides.
+
+00:02:30.417 --> 00:02:33.522 line:-3
+A minute at 375 degrees Celsius
+
+00:02:33.522 --> 00:02:35.319 line:-3
+alloys the contacts.
+
+00:02:36.750 --> 00:02:38.655 line:-3
+We make a tiny nick at the edge,
+
+00:02:38.655 --> 00:02:40.558 line:-3
+across the direction of the stripes.
+
+00:02:42.292 --> 00:02:44.767 line:-3
+We flip the sample and roll across it.
+
+00:02:44.767 --> 00:02:46.950 line:-3
+The crystal splits into laser bars.
+
+00:02:48.583 --> 00:02:50.208 line:-3
+Look at the ends of each stripe.
+
+00:02:50.208 --> 00:02:52.823 line:-3
+Those fresh crystal faces
+are our two mirrors.
+
+00:02:54.208 --> 00:02:56.143 line:-3
+A cooled stage holds the bar.
+
+00:02:56.143 --> 00:02:59.707 line:-3
+A probe supplies current, and
+a detector faces the edge.
+
+00:03:00.250 --> 00:03:02.075 line:-3
+Here’s the actual test setup.
+
+00:03:02.075 --> 00:03:05.229 line:-3
+The detector sits
+just across from the laser bar.
+
+00:03:06.333 --> 00:03:09.538 line:-3
+This reference bar reaches
+about 118 microwatts
+
+00:03:09.538 --> 00:03:11.096 line:-3
+at the last point.
+
+00:03:12.667 --> 00:03:14.432 line:-3
+Current rises sharply here.
+
+00:03:14.432 --> 00:03:16.906 line:-3
+That alone doesn’t prove the laser is on.
+
+00:03:18.500 --> 00:03:19.815 line:-3
+Over this interval,
+
+00:03:19.815 --> 00:03:22.952 line:-3
+the output rises by about 38 microwatts.
+
+00:03:24.333 --> 00:03:26.318 line:-3
+What makes a wide stripe useful?
+
+00:03:26.318 --> 00:03:28.908 line:-3
+It spreads the current over a larger area.
+
+00:03:30.250 --> 00:03:33.145 line:-3
+High-power diodes can pump a fiber laser,
+
+00:03:33.145 --> 00:03:35.465 line:-3
+providing energy to amplify light.
+
+00:03:36.250 --> 00:03:39.385 line:-3
+But a wider stripe can
+support more sideways modes.
+
+00:03:39.385 --> 00:03:41.592 line:-3
+That makes the beam harder to focus.
+
+00:03:42.917 --> 00:03:44.532 line:-3
+If we double the stripe width,
+
+00:03:44.532 --> 00:03:46.495 line:-3
+does twice the light reach the fiber?

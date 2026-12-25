@@ -113,7 +113,7 @@ async function createRenderer(){
     gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.enable(gl.DEPTH_TEST);gl.clearColor(.011,.02,.03,1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);gl.useProgram(mesh);gl.bindVertexArray(vao);
     bind(2,sm);matrix(mesh,'vp',cam.matrix);gl.uniform3fv(loc(mesh,'eye'),cam.eye);gl.uniform1f(loc(mesh,'time'),time);
-    gl.uniform1f(loc(mesh,'detail'),clamp((7.7-cam.d*.75)/2.3,0,1));
+    gl.uniform1f(loc(mesh,'detail'),clamp((5.4-cam.d*.75)/1.7,0,1));
     gl.drawElements(gl.TRIANGLES,opaque,gl.UNSIGNED_INT,0);
     // The centerlines and electronics write depth. The silicon and air boundaries show through.
     gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -128,23 +128,27 @@ async function createRenderer(){
 
 // Each label starts at a physical point, followed by the screen position of the label.
 const chapters=[
-  {title:'Four optical lanes between GPUs',body:'Four fibers deliver light to the transmitter. Each lane carries data from one GPU through two photonic layers to a receiver beside the second GPU.',
-   tags:[["Laser array",-13.25,-0.51,0.82,14,17],["TX rings",-3.36,-2.634,0.3,34,89],["RX rings",4.62,-2.634,2.28,76,88]]},
-  {title:'From fiber to silicon',body:'Four continuous-wave lasers feed a fiber array. Grooves hold the fiber cores in line with tapered edge couplers that guide the light into silicon.',
-   tags:[["CW lasers",-13.52,-1.8,0.82,19,82],["Fiber array",-9.577,-1.922,0.419,54,15],["Edge coupler",-7.13,-2.14,0.3,81,85]]},
-  {title:'Encoding data onto light',body:'An electrical driver shifts the resonance of each TX microring. This changes how much light continues along its silicon waveguide.',
-   tags:[["Driver",-4.97,-1.774,0.38,14,21],["TX microring",-3.36,-0.914,0.3,72,17],["Silicon guide",-2.4,-3,0.3,80,90]]},
-  {title:'Nano-mirror couplers and HCVW',body:'Two 45° silicon–air facets turn light between layers. The hollow-core vertical waveguide (HCVW) guides light mainly in silicon, surrounded by four air holes.',
-   tags:[["Upper NMC",0.02,-3.064,2.28,23,36],["HCVW",0.018,-3.05,1.29,79,28],["Lower NMC",0.02,-3.064,0.3,23,65]]},
-  {title:'From light to current',body:'Each RX ring routes a selected wavelength to a germanium photodetector. The transimpedance amplifier (TIA) converts the detector current to a voltage.',
-   tags:[["TIA",2.43,-0.792,2.36,13,19],["Ge detector",3.196,-1.408,2.35,19,77],["RX microring",4.62,-2.634,2.28,78,87]]},
-  {title:'The receiving GPU',body:'Receiver logic recovers the data for the destination GPU. Short electrical paths connect the GPU to nearby stacks of high-bandwidth memory (HBM).',
-   tags:[["GPU",3.975,3.067,0.63,47,11],["HBM stack",5.88,3.067,0.79,84,34],["RX logic",6.225,-0.054,2.4,80,83]]}
+  {title:'Three routing planes, four optical lanes',body:'Data leaves local HBM through the GPU and its I/O chiplet. Two vertical hops connect the transmitter, the fiber ribbon and the receiving chiplet.',
+   tags:[["CW laser",-14.8,-0.51,0.84,14,17],["TX rings",-3.36,-2.634,0.3,34,89],["RX rings",4.62,-2.634,2.9,76,88]]},
+  {title:'One laser feeds four fibers',body:'A 1×4 splitter divides continuous laser light equally. Each input fiber receives up to a quarter of the power, a 6.02 dB ideal split. Data enters at the TX rings.',
+   tags:[["CW laser",-14.8,-0.51,0.84,16,80],["1×4 splitter",-13.99,-0.51,0.73,25,11],["Input fibers",-9.577,-1.922,0.419,69,84]]},
+  {title:'Writing two bits per symbol',body:'The I/O chiplet drives four TX rings independently. At 100 GBd, PAM4 uses four optical levels to encode two bits per symbol, or 200 Gb/s per lane before overhead.',
+   tags:[["UCIe",-3.97,1.033,0.52,20,16],["Driver",-4.97,-1.774,0.38,16,80],["TX ring",-3.36,-0.914,0.3,75,21]]},
+  {title:'Nano-mirror couplers and HCVW',body:'Two 45° silicon–air facets turn light between layers. Four air holes help confine the light in the silicon of the hollow-core vertical waveguide (HCVW).',
+   tags:[["Upper NMC",-1.3,-3.064,1.6,23,36],["HCVW",-1.3,-3.05,0.95,79,28],["Lower NMC",-1.3,-3.064,0.3,23,65]]},
+  {title:'Four parallel data fibers',body:'The first vertical hop feeds a four-fiber ribbon. Each fiber carries one modulated lane to a second stack. Four lanes at 200 Gb/s give 800 Gb/s of raw optical capacity.',
+   tags:[["First stack",-1.31,-2.14,1.36,19,18],["200 Gb/s",0,-2.55,1.6,47,86],["Second stack",1.31,-2.14,2.1,80,18]]},
+  {title:'From light to current',body:'Each RX ring routes light to a germanium photodetector (PD). A transimpedance amplifier (TIA) converts the photocurrent to a voltage for the receiver.',
+   tags:[["TIA",2.43,-0.792,2.98,13,19],["Ge PD",3.196,-1.408,2.97,19,77],["RX ring",4.62,-2.634,2.9,78,87]]},
+  {title:'Where the link slows down',body:'A UCIe ×16 interface at 32 GT/s per lane provides 512 Gb/s in one direction. A single interface limits the 800 Gb/s optical path to 64 GB/s before overhead.',
+   tags:[["CPU",0,3.067,0.52,17,22],["GPU",3.975,3.067,0.63,70,12],["UCIe ×16",3.975,1.033,0.52,76,83]]},
+  {title:'Keep repeated reads local',body:'The GPU reads nearby high-bandwidth memory over a wide electrical bus. Reusing data here reduces traffic on the optical link, leaving it free for transfers between chips.',
+   tags:[["GPU",4.12,3.067,0.63,18,21],["HBM stack",5.88,3.067,0.79,80,22],["Local bus",5.335,2.86,0.48,66,87]]}
 ];
 function shotAt(time){
-  const i=Math.floor(time/6)%6, local=time%6;
+  const i=Math.floor(time/6)%chapters.length, local=time%6;
   const start=local<4.33?model.shots[i][0]:model.shots[i][1];
-  const end=local<4.33?model.shots[i][1]:model.shots[(i+1)%6][0];
+  const end=local<4.33?model.shots[i][1]:model.shots[(i+1)%chapters.length][0];
   const t=smooth(local<4.33?local/4.33:(local-4.33)/1.67);
   return start.map((v,j)=>(v+(end[j]-v)*t)*(local>=4.33&&j===3?1+.235*Math.sin(Math.PI*t):1));
 }
@@ -157,7 +161,7 @@ function changeChapter(i){
   tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(j===i)));
   root.querySelector('.link-title').textContent=chapters[i].title;
   root.querySelector('.link-description').textContent=chapters[i].body;
-  root.querySelector('.counter').textContent='0'+(i+1)+' / 06';
+  root.querySelector('.counter').textContent='0'+(i+1)+' / 08';
   labelLayer.replaceChildren();
   if(i===3){
     const section=document.createElement('div');
@@ -225,10 +229,10 @@ function tick(now){
   if(!dirty&&previous&&now-previous<31){schedule();return;}
   const dt=previous?Math.min(.12,(now-previous)/1000):0;
   previous=now;
-  if(videoMode){if(fallback.readyState>0)tourTime=fallback.currentTime%36;}
-  else if(playing){lightTime+=dt;if(!tween)tourTime=(tourTime+dt)%36;}
+  if(videoMode){if(fallback.readyState>0)tourTime=fallback.currentTime%(chapters.length*6);}
+  else if(playing){lightTime+=dt;if(!tween)tourTime=(tourTime+dt)%(chapters.length*6);}
   if(playing||dirty||tween){
-    const i=Math.floor(tourTime/6)%6;
+    const i=Math.floor(tourTime/6)%chapters.length;
     changeChapter(i);
     let route=manual||(model&&shotAt(tourTime));
     if(tween){
@@ -288,7 +292,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&expanded)enlarge(false);
   if(!expanded&&!root.contains(document.activeElement))return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-    const i=(current+(e.key==='ArrowRight'?1:5))%6;
+    const i=(current+(e.key==='ArrowRight'?1:chapters.length-1))%chapters.length;
     e.preventDefault();choose(i);tabs[i].focus({preventScroll:true});
   }
 });
@@ -303,7 +307,7 @@ function videoPlayer(){
   helper.textContent='Select a stage to jump ahead';
   canvas.hidden=true;fallback.hidden=false;fallback.muted=true;
   if(!limited)fallback.preload='metadata';
-  fallback.src='photonic-link.mp4?v=nmc4';
+  fallback.src='photonic-link.mp4?v=xyz8';
   fallback.addEventListener('loadedmetadata',()=>{fallback.currentTime=tourTime;updateVideo();requestRefresh()},{once:true});
   fallback.addEventListener('error',()=>{setPlaying(false);motion.hidden=true;root.classList.add('still');helper.textContent='Select a stage to read the signal path';});
   ready=true;updateVideo();requestRefresh();

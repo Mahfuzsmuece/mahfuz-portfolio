@@ -13,13 +13,13 @@
   <meta property="og:image" content="https://mahfuzsmuece.github.io/mahfuz-portfolio/photonic-link.jpg">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="styles.css?v=optical1">
-  <link rel="preload" href="photonic-link.jpg?v=light20" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="tour.css?v=light20">
+  <link rel="preload" href="photonic-link.jpg?v=si21" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="tour.css?v=si21">
   <link rel="stylesheet" href="films.css?v=cleanroom">
   <script src="script.js?v=202612" defer></script>
   <script src="films.js" defer></script>
-  <script src="link-model.js?v=light20" defer></script>
-  <script src="link.js?v=light20" defer></script>
+  <script src="link-model.js?v=si21" defer></script>
+  <script src="link.js?v=si21" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
@@ -76,13 +76,13 @@
             </button>
           </div>
           <div class="stage">
-            <canvas width="1280" height="720" aria-label="Two separate packages, each with a CPU, GPU and HBM. Electrical signals travel in copper and light in silicon. Eight wavelengths share one external fiber. A 25-fiber array provides 196 channels." role="img"></canvas>
-            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg?v=light20" aria-label="Photonic interconnect animation"></video>
+            <canvas width="1280" height="720" aria-label="Two GPUs sit on a shared silicon photonic interposer. Copper connects each GPU to its CPU and HBM. Twenty-five integrated waveguides carry 196 optical channels between GPUs." role="img"></canvas>
+            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg?v=si21" aria-label="Photonic interconnect animation"></video>
             <div class="annotations" aria-hidden="true"></div>
             <div class="link-rates" role="group" aria-label="Follow a data path">
               <button type="button" data-route="cpu" aria-pressed="false"><span>GPU ↔ CPU</span><strong>3.6 Tb/s</strong><small>each way</small></button>
               <button type="button" data-route="hbm" aria-pressed="false"><span>GPU ↔ HBM</span><strong>39.2 Tb/s</strong><small>peak total</small></button>
-              <button type="button" data-route="gpu" aria-pressed="false"><span>GPU → GPU</span><strong>39.2 Tb/s</strong><small>raw · 25 fibers</small></button>
+              <button type="button" data-route="gpu" aria-pressed="false"><span>GPU → GPU</span><strong>39.2 Tb/s</strong><small>raw · 25 guides</small></button>
             </div>
           </div>
           <div class="chapters" role="group" aria-label="Explore the signal path">
@@ -98,22 +98,24 @@
           </div>
           <div class="caption">
             <div class="caption-heading"><span class="counter">01 / 18</span><h2 class="link-title">How fast can a GPU move data?</h2></div>
-            <p class="stage-value">25 fibers · 196 active channels · 39.2 Tb/s one way, raw</p>
-            <p class="link-description">Each GPU talks to its CPU and memory over copper. Light carries data between GPUs.</p>
+            <p class="stage-value">25 guides · 196 active channels · 39.2 Tb/s one way, raw</p>
+            <p class="link-description">Each GPU talks to its CPU and memory over copper. Light carries data between GPUs in silicon waveguides on the same interposer.</p>
             <div class="route-choices" hidden>
               <button type="button" data-scale>Follow one wavelength</button>
+              <button type="button" data-silicon>See the silicon path ↗</button>
               <button type="button" data-return>Return to light path ↗</button>
             </div>
             <details class="route-notes">
               <summary>Modeled values · Sources and assumptions</summary>
               <p>The colored pulses represent infrared wavelengths. The glow shows mean optical power on one channel. Signal timing, geometry and component placement are illustrative. See the <a href="https://link.springer.com/article/10.1186/s43074-025-00183-6">8 × 200 Gb/s WDM transmitter study</a> for a demonstration on a different material platform.</p>
               <p><a href="https://opg.optica.org/jlt/abstract.cfm?uri=jlt-44-23-10291">My JLT paper, Table II</a> provides the simulated isolated loss at 1550 nm. The HCVW readout includes transitions and the remaining loss of the vertical assembly. The reverse path assumes reciprocity. Loss across eight wavelengths, crosstalk and layout require independent validation.</p>
-              <p>The <a href="https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/">GH200 memory</a> and <a href="https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/">CPU interface</a> figures are independent peak ratings. The GPU–GPU rate is one-way raw capacity. A <a href="https://www.uciexpress.org/post/introduction-to-ucie-webinar-q-a-recap">UCIe ×16 port</a> at 32 GT/s per lane supplies 512 Gb/s raw. The path needs at least 77 such ports per end with perfect pooling. Dedicating four to each full fiber and two to the last takes 98 per end.</p>
-              <p><strong>Power target at full load.</strong> The model cuts electrical input from 250 to 190 mW per active lane. At 200 Gb/s this is 0.95 pJ per raw bit. Across 196 channels it saves 11.76 W. The 10 mW optical launch per source and the 12.522 dB path loss stay constant. The passive optical stages have no separate electrical saving.</p>
+              <p>The <a href="https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/">GH200 memory</a> and <a href="https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/">CPU interface</a> figures are independent peak ratings. The GPU–GPU rate is one-way raw capacity. A <a href="https://www.uciexpress.org/post/introduction-to-ucie-webinar-q-a-recap">UCIe ×16 port</a> at 32 GT/s per lane supplies 512 Gb/s raw. The path needs at least 77 such ports per end with perfect pooling. Dedicating four to each full waveguide and two to the last takes 98 per end.</p>
+              <p>The GPUs share a photonic interposer. The modeled silicon path between the gratings includes a 5 mm straight section at 1 dB/cm and two 0.10 dB bends. These are design assumptions. The expected mean input of 0.995 mW per detector requires checks for saturation, crosstalk and nonlinear loss under full WDM loading.</p>
+              <p><strong>Power target at full load.</strong> The model cuts electrical input from 250 to 190 mW per active lane. At 200 Gb/s this is 0.95 pJ per raw bit. Across 196 channels it saves 11.76 W. The 10 mW optical launch per source and the 10.022 dB path loss stay constant. The passive optical stages have no separate electrical saving.</p>
               <p>The 0.95 pJ figure is a design target. A <a href="https://doi.org/10.1109/RFIC70222.2026.11602281">published front end</a> reports 0.67 pJ/bit for driver and amplifier circuitry. We budget 0.70 pJ/bit for TX and RX including recovery, 0.20 for the laser and 0.05 for <a href="https://pmg.mit.edu/documents/2013Timurdogan-3.pdf">tuning</a>. These allocations require testing together, including receiver noise, bit error rate, temperature drift and modulator drive swing.</p>
               <p>The full-load estimate excludes GPUs, memory, UCIe, separate DSP, forward error correction, cooling and idle overhead. At 90% payload efficiency the same 196 lanes deliver 35.28 Tb/s of payload at about 1.06 pJ per useful bit. The two modulator types occupy separate lanes.</p>
             </details>
-            <noscript><a href="photonic-link.mp4?v=light20">Watch the 108-second light path</a></noscript>
+            <noscript><a href="photonic-link.mp4?v=si21">Watch the 108-second light path</a></noscript>
           </div>
         </div>
       </div>

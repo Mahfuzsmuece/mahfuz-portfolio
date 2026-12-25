@@ -6,28 +6,14 @@ This GitHub Pages site runs directly from the repository root. Open `index.html`
 
 ## Photonic interconnect
 
-The 84-second tour shows two independent compute packages joined by an external four-fiber ribbon. Each package carries a CPU, a GPU and local HBM on an upper electrical interposer. Silicon guides and NMCs connect the optical layers within each package. Select a route in the top viewer to trace a block and see rates in bits and bytes per second. A bonded continuous-wave laser feeds four TX rings through an integrated 1x4 splitter. Only the modulated signals travel in fibers. [Follow a 64-byte transfer](https://mahfuzsmuece.github.io/mahfuz-portfolio/#transfer) to trace the data across the entire model. [Open the NMC and HCVW detail](https://mahfuzsmuece.github.io/mahfuz-portfolio/#nmc) to see the integrated silicon–air facets and the four air holes around each silicon guiding region. Cyan represents optical signals and amber represents electrical signals. The research figures below the tour describe the simulated vertical interconnect. Dimensions and motion in the model are illustrative.
+A 108-second interactive tour follows a GPU result over a wavelength-division multiplexed optical link. [See the 25-fiber ribbon](https://mahfuzsmuece.github.io/mahfuz-portfolio/#wdm), [follow one laser](https://mahfuzsmuece.github.io/mahfuz-portfolio/#power) or [inspect energy per bit](https://mahfuzsmuece.github.io/mahfuz-portfolio/#energy). The nine navigation controls jump to groups of shots. The arrow keys move between individual views. Drag to orbit, double-click to reset or select **Follow 64 B** for the data trace.
 
-Choose one of the fourteen tour stages or nine 64-byte transfer steps, or use the arrow keys while a control is focused. Drag the 3D model to orbit, double-click to reset the view, or press Play to resume the tour. Escape closes the expanded view. The site pauses playback while the model is offscreen and respects reduced motion preferences.
+The projection uses 196 active 200 Gb/s channels, with eight wavelengths per fiber and four unused slots in the final fiber. Its 39.2 Tb/s one-way raw capacity matches the numerical peak of [GH200 HBM3e memory bandwidth](https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/). Achievable payload and power depend on the complete design. See the in-viewer sources for assumptions and the distinction between system estimates and the [simulated NMC–HCVW link](https://opg.optica.org/jlt/abstract.cfm?uri=jlt-44-23-10291).
 
-- `index.html`, `styles.css` and `script.js` contain the portfolio and site navigation.
-- `tour.css` lays out the viewer and its controls.
-- `link.js` handles WebGL rendering, camera moves, annotations, stage descriptions and video playback.
-- `link-model.js` contains compressed geometry exported from Blender, the materials, shaders and camera path.
-- `photonic-link.jpg` and `photonic-link.mp4` provide the poster and 720p video fallback. The video is requested when the interactive renderer is unavailable.
-- `Md_Mahfuzur_Rahman_Resume.pdf` is the downloadable résumé.
-
-## Parallel links and optical power
-
-[Scale the link](https://mahfuzsmuece.github.io/mahfuz-portfolio/#parallel) to 49 four-lane groups. At 200 Gb/s per lane, 196 lanes would match the 39.2 Tb/s aggregate local HBM reference as a one-way raw rate. [Compare areas](https://mahfuzsmuece.github.io/mahfuz-portfolio/#density) to see why the projected bandwidth per area of the vertical connections differs from a complete endpoint.
-
-Follow [power through the transmitter](https://mahfuzsmuece.github.io/mahfuz-portfolio/#power) and [loss at the receiver](https://mahfuzsmuece.github.io/mahfuz-portfolio/#loss). The example uses 0.311 dB per vertical link from the isolated simulation at 1550 nm in [Table II](https://opg.optica.org/jlt/abstract.cfm?uri=jlt-44-23-10291). Laser, taper, splitter, modulator, fiber, ring and receiver specifications are illustrative.
-
-## Route values
-
-The [optical example](https://mahfuzsmuece.github.io/mahfuz-portfolio/#bottleneck) compares one and two UCIe ×16 ports at 32 GT/s per endpoint. Four external 200 Gb/s fibers yield an 800 Gb/s raw optical ceiling. With one port, the complete path carries up to 512 Gb/s before overhead. With two ports, the optical side limits the path to 800 Gb/s. A fixed 1 mm² interface area is an example for comparing density.
-
-The local routes show [GH200 memory bandwidth](https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/) and [NVLink-C2C peak rates](https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/) for context. They are independent of the optical design. The signal values fold assumed device characteristics and the isolated simulated vertical loss into an illustrative power budget.
+- `index.html`, `styles.css` and `script.js` contain site navigation and portfolio content.
+- `link.js` and `tour.css` control the viewer, power readouts and animations.
+- `link-model.js` holds compressed Blender geometry, stage losses, paths and shaders.
+- `photonic-link.jpg` and `photonic-link.mp4` provide the poster and fallback video.
 
 ## Cleanroom Process Flows
 

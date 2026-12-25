@@ -215,11 +215,11 @@ let us test the transistor
 00:02:58.095 --> 00:02:59.645 line:-3
 directly on the wafer.
 
-00:03:00.292 --> 00:03:03.127 line:89%
+00:03:00.292 --> 00:03:03.127 line:-3
 In this example,
 we sweep the drain voltage
 
-00:03:03.127 --> 00:03:05.601 line:89%
+00:03:03.127 --> 00:03:05.601 line:-3
 and repeat at different gate voltages.
 
 00:03:06.292 --> 00:03:08.757 line:-3

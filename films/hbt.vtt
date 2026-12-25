@@ -224,11 +224,11 @@ and sweep the collector voltage.
 00:03:21.215 --> 00:03:23.407 line:-3
 Each curve has its own base current.
 
-00:03:24.167 --> 00:03:27.242 line:89%
+00:03:24.167 --> 00:03:27.242 line:-3
 On the top curve, 1.2
 milliamps at the base
 
-00:03:27.242 --> 00:03:29.572 line:89%
+00:03:27.242 --> 00:03:29.572 line:-3
 gives us 28.5 at the collector.
 
 00:03:30.375 --> 00:03:31.990 line:-3

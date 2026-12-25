@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f4">
+  <meta name="theme-color" content="#05080c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23122633'/%3E%3Cpath d='M7 28V12l7 9 7-9v16M25 12h2a5 5 0 0 1 0 10h-2l7 6' fill='none' stroke='%2378e2ff' stroke-width='2.4'/%3E%3C/svg%3E">
   <title>Md Mahfuzur Rahman — Photonics &amp; Hardware Engineering</title>
   <meta name="description" content="Md Mahfuzur Rahman researches 3D photonic interconnects, chip packaging and semiconductor fabrication at the University of Florida. Explore his work, papers and patent applications.">
   <link rel="canonical" href="https://mahfuzsmuece.github.io/mahfuz-portfolio/">
   <meta property="og:title" content="Md Mahfuzur Rahman — Photonics &amp; Hardware Engineering">
   <meta property="og:description" content="Research, publications and projects in silicon photonics and advanced packaging at the University of Florida.">
-  <meta property="og:image" content="https://mahfuzsmuece.github.io/mahfuz-portfolio/photonic-hero.png">
+  <meta property="og:image" content="https://mahfuzsmuece.github.io/mahfuz-portfolio/photonic-link.jpg">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="styles.css?v=202612">
+  <link rel="stylesheet" href="styles.css?v=optical1">
+  <link rel="preload" href="photonic-link.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="tour.css">
   <script src="script.js?v=202612" defer></script>
+  <script src="link-model.js" defer></script>
+  <script src="link.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
@@ -42,21 +47,50 @@
     </div>
   </header>
   <main>
-    <section class="wrap hero" id="about" aria-labelledby="name">
-      <div>
-        <p class="overline">Photonics &amp; hardware engineering</p>
-        <h1 id="name">Md Mahfuzur<br>Rahman</h1>
-        <p class="lead">I design photonic circuits that carry light between stacked chips. My work spans optical simulation, cleanroom fabrication and advanced packaging.</p>
-        <div class="actions">
-          <a class="button" href="#research">View research <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="inline" href="mailto:mrahman3@ufl.edu"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>mrahman3@ufl.edu</a>
+    <section class="hero" id="about" aria-labelledby="name">
+      <div class="wrap intro">
+        <div class="profile">
+          <p class="overline">Photonics &amp; hardware engineering</p>
+          <h1 id="name">Md Mahfuzur<br>Rahman</h1>
+          <p class="lead">I design photonic circuits that carry light between stacked chips. My work spans optical simulation, cleanroom fabrication and advanced packaging.</p>
+          <div class="actions">
+            <a class="button" href="#research">View research <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="inline" href="mailto:mrahman3@ufl.edu"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>mrahman3@ufl.edu</a>
+          </div>
+          <p class="affiliation">Ph.D. student in Electrical &amp; Computer Engineering<br>University of Florida <span>·</span> Gainesville, FL</p>
         </div>
-        <p class="affiliation">Ph.D. student in Electrical &amp; Computer Engineering<br>University of Florida <span>·</span> Gainesville, FL</p>
+        <div id="link" role="region" aria-label="Interactive 3D photonic interconnect">
+          <div class="tools">
+            <span class="signals"><span>Optical</span><span>Electrical</span></span>
+            <span class="viewer-hint">Drag to orbit</span>
+            <button type="button" data-play aria-label="Pause animation">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.5"/><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>
+            </button>
+            <button type="button" data-expand aria-expanded="false" aria-label="Expand 3D view">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path d="m5 5 14 14M5 19 19 5"/></svg>
+            </button>
+          </div>
+          <div class="stage">
+            <canvas width="1280" height="720" aria-label="Animated laser, fiber, silicon microrings, nano-mirrors and two GPU packages" role="img"></canvas>
+            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg" aria-label="Photonic interconnect animation"></video>
+            <div class="annotations" aria-hidden="true"></div>
+          </div>
+          <div class="chapters" role="group" aria-label="Explore the signal path">
+            <button type="button" data-step aria-pressed="true">Overview</button>
+            <button type="button" data-step>Fiber</button>
+            <button type="button" data-step>TX ring</button>
+            <button type="button" data-step>Mirrors</button>
+            <button type="button" data-step>RX ring</button>
+            <button type="button" data-step>GPU + HBM</button>
+          </div>
+          <div class="caption">
+            <div class="caption-heading"><span class="counter">01 / 06</span><h2 class="link-title">A chip-to-chip optical link</h2></div>
+            <p class="link-description">Follow a laser beam from an optical fiber through two silicon layers to a photodetector on the receiving chip.</p>
+            <p class="scale">Concept model · Dimensions and timing are illustrative</p>
+            <noscript><a href="photonic-link.mp4">Watch the 36-second tour</a></noscript>
+          </div>
+        </div>
       </div>
-      <figure>
-        <img src="photonic-hero.png" width="1774" height="887" fetchpriority="high" alt="Illustration of light traveling along a photonic chip and turning vertically through its layers.">
-        <figcaption><span>Fig. 01</span> 3D optical routing <span class="note">Concept illustration</span></figcaption>
-      </figure>
     </section>
 
     <section id="research" class="wrap ruled" aria-labelledby="projects">
@@ -67,13 +101,16 @@
           <h3>3D photonic interconnects and advanced packaging</h3>
           <p>How can light change layers without taking a long detour? I use nano-mirrors to turn light through 90° and a hollow-core waveguide to carry it vertically. A second mirror directs the light into the next layer.</p>
           <p>I’m exploring designs that target 100 Tb/s/mm² of bandwidth density while using less than 1 pJ per bit.</p>
-          <a class="inline" href="https://ieeexplore.ieee.org/document/11731434">Read the journal article <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <div class="paper-links">
+            <a class="inline" href="https://ieeexplore.ieee.org/document/11731434">Read the journal article <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="inline" href="#link" data-mirrors hidden>Explore the nano-mirrors in 3D <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
         </div>
         <aside aria-label="Design results">
-          <p class="meta">Optical design results</p>
+          <p class="meta">Simulated vertical interconnect</p>
           <dl>
             <div><dt>Loss per 90° bend</dt><dd>0.14 <small>dB</small></dd></div>
-            <div><dt>Total insertion loss</dt><dd>0.31 <small>dB</small></dd></div>
+            <div><dt>Vertical link insertion loss</dt><dd>0.31 <small>dB</small></dd></div>
             <div><dt>Alignment tolerance</dt><dd>±50 <small>nm</small></dd></div>
           </dl>
         </aside>

@@ -13,9 +13,9 @@
 .bw-inputs {display:grid;gap:15px}
 .bw-inputs label {display:grid;gap:6px;font-weight:500;color:#cfdeea;font-size:.89rem;min-width:0}
 .bw-two {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
-.bw-inputs select,#bw-area {border:1px solid #445869;color:white;background:#112331;font:inherit;border-radius:7px;padding:8px 10px;min-width:0;width:100%;color-scheme:dark}
-.bw-inputs select {cursor:pointer;min-height:43px}
-.bw-inputs select:hover,#bw-area:hover {border-color:#76dfff}
+.bw-inputs select,#bw-size,#bw-area {border:1px solid #445869;color:white;background:#112331;font:inherit;border-radius:7px;padding:8px 10px;min-width:0;width:100%;color-scheme:dark}
+.bw-inputs select,#bw-size {cursor:pointer;min-height:43px}
+.bw-inputs select:hover,#bw-size:hover,#bw-area:hover {border-color:#76dfff}
 #bandwidth :focus-visible {outline:2px solid var(--sky);outline-offset:3px}
 #bandwidth #bw-portinfo,#bandwidth #bw-route {font-size:.82rem;color:#a9c1d2}
 .bw-head {display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:8px 0 20px;line-height:1.1}
@@ -41,7 +41,7 @@
 @media (max-width:840px){
   .bw-intro,.bw-grid,.bw-notes {grid-template-columns:minmax(0,1fr);gap:18px}
   .bw-grid {gap:30px;padding-block:22px}
-  .bw-inputs select {font-size:1rem}
+  .bw-inputs select,#bw-size {font-size:1rem}
 }
 @media (max-width:560px){
   #bandwidth {padding:22px 16px;border-radius:13px;font-size:.9rem}
@@ -64,5 +64,11 @@
 #bw-match {font:inherit;font-size:.94rem;font-weight:550;color:var(--sky);background:none;padding:12px 0 8px;border:none;cursor:pointer}
 #bw-match:hover {text-decoration:underline;text-underline-offset:4px}
 #bw-match[hidden],#bw-jump[hidden] {display:none}
+.bw-transfer {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:3px 12px;margin-top:15px;padding-top:12px;border-top:1px solid var(--edge);color:var(--muted);font-size:.82rem}
+.bw-transfer label,.bw-transfer div {display:grid;gap:5px;align-items:center;color:#cfdeea;font-weight:500;margin-bottom:5px}
+.bw-transfer div {text-align:right}
+#bw-time {font-size:clamp(1.06rem,2vw,1.42rem);letter-spacing:-.02em;font-weight:550;line-height:43px;color:var(--sky)}
+.bw-transfer p {grid-column:1/-1}
+#bandwidth #bw-share {color:#f0f7fc}
 @media (max-width:840px){.bw-wave svg {max-width:420px;margin:auto}}
 @media (max-width:560px){.bw-targets strong{width:100%}.bw-wave div{font-size:.71rem}.bw-targets{gap:6px 13px;font-size:.85rem}}

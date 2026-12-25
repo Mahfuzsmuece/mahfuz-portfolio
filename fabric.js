@@ -9,10 +9,31 @@
     cpu: ['GPU → CPU','A host I/O chiplet delivers the data to a CPU. The CPU fabric may impose a lower limit.'],
     memory: ['GPU → remote memory','A remote controller writes the data to memory. Reads need a return path for the response.']
   };
+  byId('match').insertAdjacentHTML('afterend', `
+    <div class="bw-transfer">
+      <label for="bw-size">Transfer size
+        <select id="bw-size">
+          <option value="64">64 B</option><option value="4096">4 KiB</option>
+          <option value="1048576">1 MiB</option><option value="1073741824">1 GiB</option>
+        </select>
+      </label>
+      <div>Minimum time<strong id="bw-time"></strong></div>
+      <p id="bw-share"></p>
+      <p>Ideal serialization only. Actual latency includes other delays.</p>
+    </div>`);
+  function transfer(cap,lanes){
+    const bytes=+byId('size').value, share=bytes/lanes;
+    const ns=8*bytes/cap; // bits divided by Gb/s gives ns at the slower interface
+    const [scale,unit]=ns<1?[.001,'ps']:ns<1000?[1,'ns']:ns<1e6?[1000,'µs']:[1e6,'ms'];
+    const [chunk,quantity]=share>=1048576?[1048576,'MiB']:share>=1024?[1024,'KiB']:[1,'B'];
+    show('time',number(ns/scale)+' '+unit);
+    show('share',number(share/chunk)+' '+quantity+' per fiber at '+number(cap/lanes)+' Gb/s each');
+  }
   function calculate(){
     const lanes=+byId('lanes').value,rate=+byId('rate').value,ports=+byId('ports').value;
     const optical=lanes*rate, electrical=512*ports;
     const cap=Math.min(optical,electrical), max=Math.max(optical,electrical);
+    transfer(cap,lanes);
     const mod=byId('mod').value,area=byId('area'), path=ends[byId('path').value];
     show('dest',path[0]+'  /  One-way raw limit');
     show('max',number(cap)+' Gb/s');
@@ -45,7 +66,7 @@
     show('loss',(10*Math.log10(lanes)).toFixed(2)+' dB');
     show('symbol',number(rate/(mod==='PAM4'?2:1))+' GBd');
     show('density',area.value&&area.validity.valid?Number((cap/1000/area.valueAsNumber).toPrecision(4)).toLocaleString('en-US',{maximumSignificantDigits:4})+' Tb/s/mm²':'Enter a positive area');
-    show('goal','At '+number(cap)+' Gb/s, the energy target requires less than '+number(cap)+' mW for the link, including allocated laser power. Serializing 64 bytes alone takes '+number(512/cap)+' ns. This excludes conversion, propagation, buffering and error correction.');
+    show('goal','At '+number(cap)+' Gb/s, the energy target requires less than '+number(cap)+' mW for the link, including allocated laser power. Minimum time assumes an even split across fibers at the raw limit and excludes conversion, propagation, buffering and error correction.');
   }
   block.addEventListener('input',calculate);
   block.addEventListener('change',calculate);

@@ -13,15 +13,15 @@
   <meta property="og:image" content="https://mahfuzsmuece.github.io/mahfuz-portfolio/photonic-link.jpg">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="styles.css?v=optical1">
-  <link rel="preload" href="photonic-link.jpg?v=xyz8" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="tour.css?v=xyz8">
+  <link rel="preload" href="photonic-link.jpg?v=stack9" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="tour.css?v=stack9">
   <link rel="stylesheet" href="films.css?v=cleanroom">
   <script src="script.js?v=202612" defer></script>
   <script src="films.js" defer></script>
-  <script src="link-model.js?v=xyz8" defer></script>
-  <script src="link.js?v=xyz8" defer></script>
-  <link rel="stylesheet" href="fabric.css?v=xyz8">
-  <script src="fabric.js?v=xyz8" defer></script>
+  <script src="link-model.js?v=stack9" defer></script>
+  <script src="link.js?v=stack9" defer></script>
+  <link rel="stylesheet" href="fabric.css?v=stack9">
+  <script src="fabric.js?v=stack9" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
@@ -69,6 +69,7 @@
           <div class="tools">
             <span class="signals"><span>Optical</span><span>Electrical</span></span>
             <span class="viewer-hint">Drag to orbit</span>
+            <button type="button" data-trace aria-pressed="false" hidden>Follow 64 B</button>
             <button type="button" data-play aria-label="Pause animation">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.5"/><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>
             </button>
@@ -77,25 +78,26 @@
             </button>
           </div>
           <div class="stage">
-            <canvas width="1280" height="720" aria-label="One laser feeds a 1 by 4 splitter. Four TX rings send data across three routing layers via NMCs, HCVWs and fibers to photodetectors and a receiving GPU." role="img"></canvas>
-            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg?v=xyz8" aria-label="Photonic interconnect animation"></video>
+            <canvas width="1280" height="720" aria-label="CPU, GPUs and HBM above electronic and photonic dies. An integrated laser and four TX rings send data through vertical guides and four optical fibers to the receiver." role="img"></canvas>
+            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg?v=stack9" aria-label="Photonic interconnect animation"></video>
             <div class="annotations" aria-hidden="true"></div>
           </div>
           <div class="chapters" role="group" aria-label="Explore the signal path">
-            <button type="button" data-step aria-pressed="true">System</button>
+            <button type="button" data-step aria-pressed="true">Stack</button>
+            <button type="button" data-step>HBM</button>
+            <button type="button" data-step>UCIe</button>
             <button type="button" data-step>Laser</button>
             <button type="button" data-step>TX</button>
             <button type="button" data-step id="nmc">NMC + HCVW</button>
-            <button type="button" data-step>Fiber</button>
+            <button type="button" data-step>Fibers</button>
             <button type="button" data-step>RX</button>
-            <button type="button" data-step>UCIe</button>
-            <button type="button" data-step>HBM</button>
+            <button type="button" data-step>Store</button>
           </div>
           <div class="caption">
-            <div class="caption-heading"><span class="counter">01 / 08</span><h2 class="link-title">Three routing planes, four optical lanes</h2></div>
-            <p class="link-description">Data leaves local HBM through the GPU and its I/O chiplet. Two vertical hops connect the transmitter, the fiber ribbon and the receiving chiplet.</p>
-            <p class="scale">Concept model · Illustrative dimensions, timing and raw link rates</p>
-            <noscript><a href="photonic-link.mp4?v=xyz8">Watch the 48-second tour</a></noscript>
+            <div class="caption-heading"><span class="counter">01 / 09</span><h2 class="link-title">A 64-byte transfer between GPUs</h2></div>
+            <p class="link-description">The CPU coordinates the work. A GPU reads 64 bytes from its own HBM and sends them to the other GPU through the optical engines below.</p>
+            <p class="scale">Concept model · Illustrative dimensions and timing · Raw rates before overhead</p>
+            <noscript><a href="photonic-link.mp4?v=stack9">Watch the 54-second tour</a></noscript>
           </div>
         </div>
       </div>
@@ -170,9 +172,10 @@
             <div><h4>What the numbers mean</h4>
               <p>The one-way rate, energy, latency and bit error ratio after forward error correction (FEC) are design goals. The NMC simulations cover only an isolated vertical connection. The model does not predict BER or latency.</p>
               <p id="bw-goal"></p>
-              <p>A shared CW laser supplies equal optical power to each input. An ideal <a href="https://opg.optica.org/jlt/abstract.cfm?uri=jlt-39-19-6253">1×N splitter</a> divides the power by N. Add excess loss, coupling, modulation, both NMC links, filters and a margin for the receiver when sizing the laser.</p>
+              <p>A continuous-wave laser on the TX photonic die feeds four silicon guides. The fiber array carries the modulated signals between the two engines. An ideal <a href="https://opg.optica.org/jlt/abstract.cfm?uri=jlt-39-19-6253">1×N splitter</a> divides the power by N. Add excess loss, coupling, modulation, both NMC links, filters and a margin for the receiver when sizing the laser.</p>
             </div>
             <div><h4>How the model works</h4>
+              <p>The packaging concept draws on <a href="https://pr.tsmc.com/english/news/3136">TSMC’s electrical die above a photonic die</a> and <a href="https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/">NVIDIA’s CPU–GPU connections</a>. I chose a bonded laser as an <a href="https://www.intel.com/content/www/us/en/newsroom/news/intel-unveils-first-integrated-optical-io-chiplet.html">on-chip light source</a>. The combined stack and example transfer are illustrative.</p>
               <p>Raw optical rate equals fiber count × bit rate. One <a href="https://www.uciexpress.org/post/introduction-to-ucie-webinar-q-a-recap">UCIe ×16 port</a> supplies 64 GB/s per direction. The slower interface caps the route. Protocol overhead, error correction, contention and memory service time reduce useful throughput.</p>
               <p>Density is the capped rate divided by your total interface area. The initial 1 mm² is an example. Account for all lanes and electronics in the area. Two stacked hops in series carry the same traffic.</p>
               <p>The TX uses a <a href="https://opg.optica.org/abstract.cfm?uri=CLEOPR-2022-CWP12A_01">microring modulator</a>. A <a href="https://opg.optica.org/jlt/abstract.cfm?uri=jlt-38-1-67">Mach–Zehnder modulator</a> is another option. <a href="https://helpfiles.keysight.com/scopes/FlexDCA-UG/Content/Topics/Quick-Start/FlexDCA-fact-7.htm">PAM4 and NRZ</a> encode two and one bits per symbol respectively. The rate selector is arithmetic only. Device bandwidth and optical power require validation.</p>

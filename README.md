@@ -17,9 +17,11 @@ Choose one of the six stages, or use the arrow keys while a control is focused. 
 - `photonic-link.jpg` and `photonic-link.mp4` provide the poster and 720p video fallback. The video is requested only if the browser cannot run the 3D model or a visitor opens the file directly.
 - `Md_Mahfuzur_Rahman_Resume.pdf` is the downloadable résumé.
 
-## Fabrication films
+## Cleanroom Process Flows
 
-[Open the gallery](https://mahfuzsmuece.github.io/mahfuz-portfolio/#fabrication) to watch the full MOSFET (3:36), HBT (3:48) and broad-area laser (3:48) films. Play all runs for 11:12. Each film has five chapter shortcuts and selectable English captions. Escape returns to the gallery.
+[Open the gallery](https://mahfuzsmuece.github.io/mahfuz-portfolio/#fabrication) to watch the full MOSFET (3:36), HBT (3:48) and broad-area laser (3:48) films. Play all runs for 11:12. Each film has six chapter shortcuts and selectable English captions. Escape returns to the gallery.
+
+The Lab results shortcut opens a brief view of the original report figures. The MOSFET film at 3:00 shows the example I–V photograph from Figure 28. The HBT film at 3:24 shows the curve tracer and current gain table for reference sample 1312. The broad-area laser film at 3:06 shows the optical plot for reference bar 136-3 alongside an electrical curve whose bar is unspecified.
 
 The films folder contains a 1080p H.264/AAC MP4, JPEG poster, small silent preview and English WebVTT file for each device. The complete movies load on demand. Hover previews respect reduced motion and data saver preferences. Without JavaScript each poster links to the corresponding movie.
 

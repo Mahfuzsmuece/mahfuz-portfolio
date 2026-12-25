@@ -15,9 +15,9 @@
   <link rel="stylesheet" href="styles.css?v=optical1">
   <link rel="preload" href="photonic-link.jpg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="tour.css">
-  <link rel="stylesheet" href="films.css">
+  <link rel="stylesheet" href="films.css?v=lab1">
   <script src="script.js?v=202612" defer></script>
-  <script src="films.js" defer></script>
+  <script src="films.js?v=lab1" defer></script>
   <script src="link-model.js" defer></script>
   <script src="link.js" defer></script>
 </head>
@@ -42,7 +42,7 @@
       <nav id="site-nav" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#research">Research</a>
-        <a href="#fabrication">Fabrication</a>
+        <a href="#fabrication">Cleanroom</a>
         <a href="#publications">Publications</a>
         <a href="#work">Experience</a>
         <a href="#contact">Contact</a>
@@ -129,7 +129,7 @@
           <p class="meta">Aug 2023 – May 2024</p>
           <h3>Semiconductor device fabrication</h3>
           <p>I fabricated MOSFETs, heterojunction bipolar transistors and broad-area lasers in the cleanroom. I prepared devices for testing and compared current–voltage curves across samples.</p>
-          <a class="inline film-jump" href="#fabrication">Watch the fabrication films <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="inline film-jump" href="#fabrication">Watch the cleanroom process flows <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </article>
       </div>
     </section>
@@ -138,8 +138,8 @@
       <div class="wrap">
         <div class="film-heading">
           <div>
-            <h2 id="film-heading">Fabrication films</h2>
-            <p>Three animated guides to devices I fabricated and tested in the cleanroom.</p>
+            <h2 id="film-heading">Cleanroom Process Flows</h2>
+            <p>Follow three devices from wafer processing to testing, with original plots from the lab reports.</p>
           </div>
           <button type="button" class="film-all" hidden aria-label="Play all three films, 11 minutes 12 seconds">
             <svg aria-hidden="true"><use href="#film-play"/></svg>Play all<span>11:12</span>
@@ -147,7 +147,7 @@
         </div>
         <div class="film-grid">
           <article class="film-card">
-            <a class="film-link" href="films/mosfet.mp4" data-film="mosfet" aria-label="Play MOSFET fabrication, 3:36">
+            <a class="film-link" href="films/mosfet.mp4?v=lab1" data-film="mosfet" aria-label="Play MOSFET fabrication, 3:36">
               <div class="film-art">
                 <img loading="lazy" width="1120" height="630" src="films/mosfet.jpg" alt="">
                 <video class="film-preview" preload="none" muted playsinline loop disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -159,7 +159,7 @@
             <p>Follow four masks from a bare silicon wafer to a p‑channel transistor, then see how the gate controls current.</p>
           </article>
           <article class="film-card">
-            <a class="film-link" href="films/hbt.mp4" data-film="hbt" aria-label="Play HBT fabrication, 3:48">
+            <a class="film-link" href="films/hbt.mp4?v=lab1" data-film="hbt" aria-label="Play HBT fabrication, 3:48">
               <div class="film-art">
                 <img loading="lazy" width="1120" height="630" src="films/hbt.jpg" alt="">
                 <video class="film-preview" preload="none" muted playsinline loop disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -171,7 +171,7 @@
             <p>See how mesa etching exposes the layers of a heterojunction bipolar transistor for contacts and gain testing.</p>
           </article>
           <article class="film-card">
-            <a class="film-link" href="films/ba-laser.mp4" data-film="ba-laser" aria-label="Play Broad-area laser fabrication, 3:48">
+            <a class="film-link" href="films/ba-laser.mp4?v=lab1" data-film="ba-laser" aria-label="Play Broad-area laser fabrication, 3:48">
               <div class="film-art">
                 <img loading="lazy" width="1120" height="630" src="films/ba-laser.jpg" alt="">
                 <video class="film-preview" preload="none" muted playsinline loop disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -180,7 +180,7 @@
               </div>
               <h3>Broad-area laser</h3>
             </a>
-            <p>Watch a laser take shape as the wafer is cleaved into bars. Find the lasing threshold on the light–current curve.</p>
+            <p>Watch a laser take shape as the wafer is cleaved into bars. Compare its light output and electrical response.</p>
           </article>
         </div>
       </div>
@@ -201,6 +201,7 @@
             </button>
           </div>
           <video class="film-screen" controls playsinline preload="none" aria-labelledby="film-title"></video>
+          <div class="film-transcript" aria-hidden="true" hidden></div>
           <div class="film-message" role="status" hidden></div>
           <div class="film-chapters" role="group" aria-label="Jump to a chapter"></div>
         </div>

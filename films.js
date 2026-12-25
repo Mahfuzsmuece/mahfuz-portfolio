@@ -9,13 +9,15 @@
   const all = gallery.querySelector('.film-all');
   const screen = dialog.querySelector('.film-screen');
   const cc = dialog.querySelector('.film-cc');
+  const captionRow = dialog.querySelector('.film-transcript');
+  const separateCaptions = CSS.supports('selector(video::cue)');
   const chapters = dialog.querySelector('.film-chapters');
   const message = dialog.querySelector('.film-message');
   const titles = cards.map(card => card.querySelector('h3').textContent);
   const stops = {
-    'mosfet': [[0,'Origins'],[18,'Gate control'],[42,'Wafer prep'],[60,'Four masks'],[168,'Testing']],
-    'hbt': [[0,'Origins'],[25,'Band diagram'],[54,'Emitter mesa'],[138,'Contacts'],[186,'Probing & gain']],
-    'ba-laser': [[0,'Diode lasers'],[18,'Quantum wells'],[54,'Top contact'],[114,'Thinning'],[174,'Laser testing']]
+    'mosfet': [[0,'Origins'],[18,'Gate control'],[42,'Wafer prep'],[60,'Four masks'],[168,'Probing'],[180,'Lab results']],
+    'hbt': [[0,'Origins'],[25,'Band diagram'],[54,'Emitter mesa'],[138,'Contacts'],[186,'Probe test'],[204,'Lab results']],
+    'ba-laser': [[0,'Diode lasers'],[18,'Quantum wells'],[54,'Top contact'],[114,'Thinning'],[174,'Test setup'],[186,'Lab results']]
   };
   const timecode = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
   const allowPreview = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -46,10 +48,26 @@
     }, 180);
   }
 
+  // Keep the lab figures unobstructed. Native captions remain available in
+  // fullscreen, Picture in Picture, and browsers without cue styling.
+  function displayCue() {
+    const track = screen.textTracks[0];
+    const detached = document.fullscreenElement || document.pictureInPictureElement ||
+      screen.webkitDisplayingFullscreen || screen.webkitPresentationMode === 'picture-in-picture';
+    const showRow = separateCaptions && !detached && track?.mode === 'showing' && dialog.open;
+    dialog.classList.toggle('captioned', Boolean(showRow));
+    captionRow.hidden = !showRow;
+    captionRow.textContent = showRow ? Array.from(track.activeCues || [], cue => cue.text).join(' ') : '';
+  }
+  document.addEventListener('fullscreenchange', displayCue);
+  ['enterpictureinpicture','leavepictureinpicture','webkitbeginfullscreen','webkitendfullscreen','webkitpresentationmodechanged']
+    .forEach(type => screen.addEventListener(type, displayCue));
+
   function syncCaptions() {
     if (!screen.textTracks.length) return;
     captions = screen.textTracks[0].mode === 'showing';
     cc.setAttribute('aria-pressed', String(captions));
+    displayCue();
   }
   function setCaptions(on) {
     if (!screen.textTracks.length) return;
@@ -99,8 +117,9 @@
     track.kind = 'captions';
     track.label = 'English';
     track.srclang = 'en';
-    track.src = 'films/' + key + '.vtt';
+    track.src = 'films/' + key + '.vtt?v=lab1';
     track.addEventListener('error', () => { if (track.isConnected) cc.hidden = true; });
+    track.addEventListener('cuechange', displayCue);
     screen.replaceChildren(track);
     setCaptions(preferCaptions);
     chapters.replaceChildren(...stops[key].map(([seconds, label]) => {
@@ -151,6 +170,7 @@
     if (dialog.open) return;
     generation++;
     screen.pause();
+    displayCue();
     screen.removeAttribute('src');
     screen.replaceChildren();
     screen.load();

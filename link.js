@@ -42,6 +42,8 @@ async function createRenderer(){
   const bytes=Uint8Array.from(atob(model.mesh),c=>c.charCodeAt(0));
   const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const [vertices,count]=new Uint32Array(raw,0,2);
+  const opaque=model.opaque;
+  if(!opaque || opaque>=count)throw Error('Missing silicon layer boundaries');
   const shader=(name,type)=>{
     const s=gl.createShader(type);
     gl.shaderSource(s,'#version 300 es\nprecision highp float;\nprecision highp int;\n'+model.shaders[name]);
@@ -90,9 +92,9 @@ async function createRenderer(){
   const sun=multiply([[1/16,0,0,0],[0,1/15,0,0],[0,0,-1/28,0],[0,0,0,1]],look([0,0,0],[-18.9,-11.1,29.4]));
   const sm=texture(true,2048);allocate(sm,2048,2048,true);
   target(null,sm);gl.viewport(0,0,2048,2048);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);
-  gl.useProgram(shadow);matrix(shadow,'sun',sun);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
+  gl.useProgram(shadow);matrix(shadow,'sun',sun);gl.drawElements(gl.TRIANGLES,opaque,gl.UNSIGNED_INT,0);
   gl.useProgram(mesh);matrix(mesh,'sun',sun);gl.uniform1i(loc(mesh,'sm'),2);
-  const palette=new Float32Array(240);
+  const palette=new Float32Array(3*Object.keys(model.palette).length);
   Object.values(model.palette).forEach((c,i)=>palette.set(c.match(/../g).map(v=>parseInt(v,16)/255),i*3));
   gl.uniform3fv(loc(mesh,'colors[0]'),palette);
   gl.useProgram(output);
@@ -111,7 +113,12 @@ async function createRenderer(){
     gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.enable(gl.DEPTH_TEST);gl.clearColor(.011,.02,.03,1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);gl.useProgram(mesh);gl.bindVertexArray(vao);
     bind(2,sm);matrix(mesh,'vp',cam.matrix);gl.uniform3fv(loc(mesh,'eye'),cam.eye);gl.uniform1f(loc(mesh,'time'),time);
-    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
+    gl.uniform1f(loc(mesh,'detail'),clamp((7.7-cam.d*.75)/2.3,0,1));
+    gl.drawElements(gl.TRIANGLES,opaque,gl.UNSIGNED_INT,0);
+    // The centerlines and electronics write depth. The silicon and air boundaries show through.
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawElements(gl.TRIANGLES,count-opaque,gl.UNSIGNED_INT,4*opaque);
+    gl.disable(gl.BLEND);gl.depthMask(true);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(null);
     gl.useProgram(output);bind(0,color);bind(1,depth);gl.uniform2f(loc(output,'size'),w,h);gl.uniform1f(loc(output,'focal'),cam.d);
     gl.drawArrays(gl.TRIANGLES,0,3);
@@ -121,18 +128,18 @@ async function createRenderer(){
 
 // Each label starts at a physical point, followed by the screen position of the label.
 const chapters=[
-  {title:'A chip-to-chip optical link',body:'A laser supplies the light. One GPU sends data by changing that light, and a second GPU receives it. Each GPU has its own high-bandwidth memory (HBM).',
-   tags:[['Laser',-13.11,-1.13,.76,13,19],['TX ring',-3.713,-1.454,.32,31,88],['RX ring',3.878,-1.454,2.29,77,88]]},
-  {title:'Laser, fiber and edge coupler',body:'A continuous-wave laser feeds the fiber. A tapered edge coupler transfers the light from the fiber core into a silicon waveguide.',
-   tags:[['CW laser',-13.11,-1.13,.72,21,9],['Optical fiber',-9.674,-1.757,.53,39,81],['Edge coupler',-7.224,-2.38,.25,79,88]]},
-  {title:'The transmitter writes the data',body:'The sending GPU feeds an electrical driver. Its voltage shifts the microring resonance, changing how much light continues along the waveguide.',
-   tags:[['Driver',-3.95,.122,.531,16,19],['TX microring',-3.025,-1.215,.31,79,32],['Silicon guide',-2.4,-2.38,.3,77,90]]},
-  {title:'Nano-mirror couplers',body:'A 45° nano-mirror turns light up into a hollow-core vertical waveguide. A second mirror sends the beam along the upper silicon layer.',
-   tags:[['Upper mirror',.02,-2.38,2.279,26,14],['Hollow core',0,-2.38,1.29,78,46],['Lower mirror',-.05,-2.38,.299,24,88]]},
-  {title:'Light becomes current',body:'The RX ring selects a wavelength. A germanium photodetector turns the light into current. A transimpedance amplifier (TIA) converts the current to voltage.',
-   tags:[['TIA',1.695,.13,2.483,12,12],['Ge detector',1.65,-.53,2.291,17,75],['RX microring',4.606,-1.5,2.3,82,85]]},
-  {title:'Back to the GPU',body:'Receiver logic recovers the data for the destination GPU. The GPU exchanges data with nearby HBM stacks over short electrical connections.',
-   tags:[['GPU',3.975,3.067,.63,47,10],['HBM stack',5.88,3.067,.79,84,34],['Receiver',3.85,.121,2.484,21,89]]}
+  {title:'Four optical lanes between GPUs',body:'Four fibers deliver light to the transmitter. Each lane carries data from one GPU through two photonic layers to a receiver beside the second GPU.',
+   tags:[["Laser array",-13.25,-0.51,0.82,14,17],["TX rings",-3.36,-2.634,0.3,34,89],["RX rings",4.62,-2.634,2.28,76,88]]},
+  {title:'From fiber to silicon',body:'Four continuous-wave lasers feed a fiber array. Grooves hold the fiber cores in line with tapered edge couplers that guide the light into silicon.',
+   tags:[["CW lasers",-13.52,-1.8,0.82,19,82],["Fiber array",-9.577,-1.922,0.419,54,15],["Edge coupler",-7.13,-2.14,0.3,81,85]]},
+  {title:'Encoding data onto light',body:'An electrical driver shifts the resonance of each TX microring. This changes how much light continues along its silicon waveguide.',
+   tags:[["Driver",-4.97,-1.774,0.38,14,21],["TX microring",-3.36,-0.914,0.3,72,17],["Silicon guide",-2.4,-3,0.3,80,90]]},
+  {title:'Nano-mirror couplers and HCVW',body:'Two 45° silicon–air facets turn light between layers. The hollow-core vertical waveguide (HCVW) guides light mainly in silicon, surrounded by four air holes.',
+   tags:[["Upper NMC",0.02,-3.064,2.28,23,36],["HCVW",0.018,-3.05,1.29,79,28],["Lower NMC",0.02,-3.064,0.3,23,65]]},
+  {title:'From light to current',body:'Each RX ring routes a selected wavelength to a germanium photodetector. The transimpedance amplifier (TIA) converts the detector current to a voltage.',
+   tags:[["TIA",2.43,-0.792,2.36,13,19],["Ge detector",3.196,-1.408,2.35,19,77],["RX microring",4.62,-2.634,2.28,78,87]]},
+  {title:'The receiving GPU',body:'Receiver logic recovers the data for the destination GPU. Short electrical paths connect the GPU to nearby stacks of high-bandwidth memory (HBM).',
+   tags:[["GPU",3.975,3.067,0.63,47,11],["HBM stack",5.88,3.067,0.79,84,34],["RX logic",6.225,-0.054,2.4,80,83]]}
 ];
 function shotAt(time){
   const i=Math.floor(time/6)%6, local=time%6;
@@ -152,6 +159,20 @@ function changeChapter(i){
   root.querySelector('.link-description').textContent=chapters[i].body;
   root.querySelector('.counter').textContent='0'+(i+1)+' / 06';
   labelLayer.replaceChildren();
+  if(i===3){
+    const section=document.createElement('div');
+    section.className='via-view';
+    section.innerHTML=`<svg viewBox="-64 -64 128 128" fill="none">
+      <defs><radialGradient id="coreLight"><stop stop-color="white"/><stop offset=".36" stop-color="#2ff2ff"/><stop offset="1" stop-color="#2074ff"/></radialGradient></defs>
+      <rect x="-32" y="-32" width="64" height="64" fill="url(#coreLight)"/>
+      <g fill="#061927" stroke="#8ccbdc" stroke-width="1.4">
+        <circle cx="-32" cy="-32" r="27.8"/><circle cx="32" cy="-32" r="27.8"/>
+        <circle cx="-32" cy="32" r="27.8"/><circle cx="32" cy="32" r="27.8"/>
+      </g>
+      <circle r="4.6" fill="white"/>
+    </svg><span>Top view</span>`;
+    labelLayer.append(section);
+  }
   annotations=chapters[i].tags.map(([name,x,y,z,u,v])=>{
     const el=document.createElement('div');el.className='callout';el.textContent=name;
     el.style.left=u+'%';el.style.top=v+'%';
@@ -282,13 +303,20 @@ function videoPlayer(){
   helper.textContent='Select a stage to jump ahead';
   canvas.hidden=true;fallback.hidden=false;fallback.muted=true;
   if(!limited)fallback.preload='metadata';
-  fallback.src='photonic-link.mp4';
+  fallback.src='photonic-link.mp4?v=nmc4';
   fallback.addEventListener('loadedmetadata',()=>{fallback.currentTime=tourTime;updateVideo();requestRefresh()},{once:true});
   fallback.addEventListener('error',()=>{setPlaying(false);motion.hidden=true;root.classList.add('still');helper.textContent='Select a stage to read the signal path';});
   ready=true;updateVideo();requestRefresh();
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();videoPlayer();});
 syncButton();changeChapter(0);
+function openNmc(){
+  if(location.hash!=='#nmc')return;
+  setPlaying(false);choose(3);
+  requestAnimationFrame(()=>root.scrollIntoView({block:'center',behavior:'instant'}));
+}
+openNmc();
+window.addEventListener('hashchange',openNmc);
 if(researchLink){
   researchLink.hidden=false;
   researchLink.addEventListener('click',e=>{

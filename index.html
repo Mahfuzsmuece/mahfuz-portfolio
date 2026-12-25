@@ -13,13 +13,13 @@
   <meta property="og:image" content="https://mahfuzsmuece.github.io/mahfuz-portfolio/photonic-link.jpg">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="styles.css?v=optical1">
-  <link rel="preload" href="photonic-link.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="tour.css">
+  <link rel="preload" href="photonic-link.jpg?v=nmc4" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="tour.css?v=nmc4">
   <link rel="stylesheet" href="films.css?v=cleanroom">
   <script src="script.js?v=202612" defer></script>
   <script src="films.js" defer></script>
-  <script src="link-model.js" defer></script>
-  <script src="link.js" defer></script>
+  <script src="link-model.js?v=nmc4" defer></script>
+  <script src="link.js?v=nmc4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
@@ -75,23 +75,23 @@
             </button>
           </div>
           <div class="stage">
-            <canvas width="1280" height="720" aria-label="Animated laser, fiber, silicon microrings, nano-mirrors and two GPU packages" role="img"></canvas>
-            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg" aria-label="Photonic interconnect animation"></video>
+            <canvas width="1280" height="720" aria-label="Four laser and fiber channels connect two GPUs through TX rings, paired nano-mirror couplers, hollow-core vertical waveguides, RX rings and photodetectors" role="img"></canvas>
+            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg?v=nmc4" aria-label="Photonic interconnect animation"></video>
             <div class="annotations" aria-hidden="true"></div>
           </div>
           <div class="chapters" role="group" aria-label="Explore the signal path">
             <button type="button" data-step aria-pressed="true">Overview</button>
-            <button type="button" data-step>Fiber</button>
-            <button type="button" data-step>TX ring</button>
-            <button type="button" data-step>Mirrors</button>
-            <button type="button" data-step>RX ring</button>
+            <button type="button" data-step>Fiber array</button>
+            <button type="button" data-step>TX rings</button>
+            <button type="button" data-step id="nmc">NMC + HCVW</button>
+            <button type="button" data-step>RX rings</button>
             <button type="button" data-step>GPU + HBM</button>
           </div>
           <div class="caption">
-            <div class="caption-heading"><span class="counter">01 / 06</span><h2 class="link-title">A chip-to-chip optical link</h2></div>
-            <p class="link-description">Follow a laser beam from an optical fiber through two silicon layers to a photodetector on the receiving chip.</p>
+            <div class="caption-heading"><span class="counter">01 / 06</span><h2 class="link-title">Four optical lanes between GPUs</h2></div>
+            <p class="link-description">Four fibers deliver light to the transmitter. Each lane carries data from one GPU through two photonic layers to a receiver beside the second GPU.</p>
             <p class="scale">Concept model · Dimensions and timing are illustrative</p>
-            <noscript><a href="photonic-link.mp4">Watch the 36-second tour</a></noscript>
+            <noscript><a href="photonic-link.mp4?v=nmc4">Watch the 36-second tour</a></noscript>
           </div>
         </div>
       </div>
@@ -103,11 +103,11 @@
         <div>
           <p class="meta">Aug 2024 – present</p>
           <h3>3D photonic interconnects and advanced packaging</h3>
-          <p>How can light change layers without taking a long detour? I use nano-mirrors to turn light through 90° and a hollow-core waveguide to carry it vertically. A second mirror directs the light into the next layer.</p>
+          <p>How can light change layers without taking a long detour? I pair two nano-mirror couplers (NMCs) with a hollow-core vertical waveguide (HCVW). Stepped amorphous silicon transitions connect the crystalline silicon guides. Four air holes help keep the light in the vertical silicon core.</p>
           <p>I’m exploring designs that target 100 Tb/s/mm² of bandwidth density while using less than 1 pJ per bit.</p>
           <div class="paper-links">
             <a class="inline" href="https://ieeexplore.ieee.org/document/11731434">Read the journal article <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-            <a class="inline" href="#link" data-mirrors hidden>Explore the nano-mirrors in 3D <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="inline" href="#link" data-mirrors hidden>Explore the NMC and HCVW in 3D <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </div>
         <aside aria-label="Design results">

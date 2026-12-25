@@ -6,7 +6,7 @@ This GitHub Pages site runs directly from the repository root. Open `index.html`
 
 ## Photonic interconnect
 
-The 36-second tour shows an illustrative GPU-to-GPU link. Cyan represents optical signals and amber represents electrical signals. The research figures below the tour describe the simulated vertical interconnect. Dimensions and motion in the model are illustrative.
+The 36-second tour follows four optical lanes from a laser and fiber array through TX rings, vertical silicon guides and RX rings to a receiving GPU. [Open the NMC and HCVW detail](https://mahfuzsmuece.github.io/mahfuz-portfolio/#nmc) to see the integrated silicon–air facets and the four air holes around each silicon guiding region. Cyan represents optical signals and amber represents electrical signals. The research figures below the tour describe the simulated vertical interconnect. Dimensions and motion in the model are illustrative.
 
 Choose one of the six stages, or use the arrow keys while a control is focused. Drag the 3D model to orbit, double-click to reset the view, or press Play to resume the tour. Escape closes the expanded view. The site pauses playback while the model is offscreen and respects reduced motion preferences.
 

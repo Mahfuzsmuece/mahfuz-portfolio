@@ -13,15 +13,13 @@
   <meta property="og:image" content="https://mahfuzsmuece.github.io/mahfuz-portfolio/photonic-link.jpg">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="styles.css?v=optical1">
-  <link rel="preload" href="photonic-link.jpg?v=stack9" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="tour.css?v=stack9">
+  <link rel="preload" href="photonic-link.jpg?v=edge10" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="tour.css?v=edge10">
   <link rel="stylesheet" href="films.css?v=cleanroom">
   <script src="script.js?v=202612" defer></script>
   <script src="films.js" defer></script>
-  <script src="link-model.js?v=stack9" defer></script>
-  <script src="link.js?v=stack9" defer></script>
-  <link rel="stylesheet" href="fabric.css?v=stack9">
-  <script src="fabric.js?v=stack9" defer></script>
+  <script src="link-model.js?v=edge10" defer></script>
+  <script src="link.js?v=edge10" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
@@ -78,26 +76,52 @@
             </button>
           </div>
           <div class="stage">
-            <canvas width="1280" height="720" aria-label="CPU, GPUs and HBM above electronic and photonic dies. An integrated laser and four TX rings send data through vertical guides and four optical fibers to the receiver." role="img"></canvas>
-            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg?v=stack9" aria-label="Photonic interconnect animation"></video>
+            <canvas width="1280" height="720" aria-label="Two separate packages, each with a CPU, GPU and HBM. Electrical signals travel in copper and light in silicon. Four external optical fibers connect the package edges." role="img"></canvas>
+            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg?v=edge10" aria-label="Photonic interconnect animation"></video>
             <div class="annotations" aria-hidden="true"></div>
           </div>
+          <div class="route-bar" role="group" aria-label="Select a data path to animate">
+            <button type="button" data-route="gpu" aria-pressed="false"><span>GPU → GPU</span><strong>800 Gb/s</strong><small>100 GB/s · raw</small></button>
+            <button type="button" data-route="cpu" aria-pressed="false"><span>GPU ↔ CPU</span><strong>3.6 Tb/s</strong><small>450 GB/s · each way</small></button>
+            <button type="button" data-route="hbm" aria-pressed="false"><span>GPU ↔ HBM</span><strong>39.2 Tb/s</strong><small>4.9 TB/s · total</small></button>
+          </div>
           <div class="chapters" role="group" aria-label="Explore the signal path">
-            <button type="button" data-step aria-pressed="true">Stack</button>
+            <button type="button" data-step aria-pressed="true">Tour</button>
             <button type="button" data-step>HBM</button>
             <button type="button" data-step>UCIe</button>
             <button type="button" data-step>Laser</button>
             <button type="button" data-step>TX</button>
-            <button type="button" data-step id="nmc">NMC + HCVW</button>
+            <button type="button" data-step id="nmc">NMC</button>
             <button type="button" data-step>Fibers</button>
             <button type="button" data-step>RX</button>
             <button type="button" data-step>Store</button>
+            <button type="button" data-step id="bottleneck">Limits</button>
           </div>
           <div class="caption">
-            <div class="caption-heading"><span class="counter">01 / 09</span><h2 class="link-title">A 64-byte transfer between GPUs</h2></div>
-            <p class="link-description">The CPU coordinates the work. A GPU reads 64 bytes from its own HBM and sends them to the other GPU through the optical engines below.</p>
-            <p class="scale">Concept model · Illustrative dimensions and timing · Raw rates before overhead</p>
-            <noscript><a href="photonic-link.mp4?v=stack9">Watch the 54-second tour</a></noscript>
+            <div class="caption-heading"><span class="counter">01 / 10</span><h2 class="link-title">How 64 bytes travel between GPUs</h2></div>
+            <p class="stage-value">4 × 16 B · 800 Gb/s optical capacity · 100 GB/s</p>
+            <p class="link-description">GPU A reads a block from local memory. Four external fibers carry the data to package B, where a receiver reconstructs it.</p>
+            <div class="route-choices" hidden>
+              <button type="button" data-upgrade aria-pressed="true">Use one port</button>
+              <button type="button" data-return>Return to tour ↗</button>
+            </div>
+            <details class="route-notes">
+              <summary>Optical concept · GH200 peak references · Signal values &amp; sources</summary>
+              <p><b>Local electrical routes.</b> The <a href="https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/">NVIDIA Grace Hopper CPU link</a> reaches 450 GB/s per direction, or 900 GB/s combined. <a href="https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/">GH200 with 144 GB HBM3e</a> reaches 4.9 TB/s across the GPU’s memory stacks. These are independent reference peaks. One byte (B) equals eight bits (b).</p>
+              <p><b>Remote optical route.</b> The concept combines <a href="https://pr.tsmc.com/english/news/3136">stacked electronic and photonic dies</a> with an <a href="https://www.intel.com/content/www/us/en/newsroom/news/intel-unveils-first-integrated-optical-io-chiplet.html">integrated laser</a>. Only the modulated data leaves the package. Each <a href="https://www.uciexpress.org/post/introduction-to-ucie-webinar-q-a-recap">UCIe ×16 port at 32 GT/s</a> supplies 512 Gb/s per direction. Two ports at each end can feed four 200 Gb/s lanes. The 800 Gb/s one-way ceiling assumes adequate electronics and memory service. Framing, FEC and contention reduce throughput.</p>
+              <p><b>Bandwidth density.</b> Divide the lower of total fiber capacity and electrical capacity by total interface area at one endpoint. At an assumed 1 mm², one port yields 0.512 Tb/s/mm² and two yield 0.800 Tb/s/mm². More ports improve density only if area grows by less than 56.25%.</p>
+              <p><b>Example optical budget, per lane.</b> Assume 20 mW in the input guide, shared equally with 0.5 dB excess loss. Assume a 1 V peak-to-peak driver and 3 dB average modulation loss. The <a href="https://ieeexplore.ieee.org/document/11731434">isolated vertical link simulation</a> supplies 0.31 dB per NMC pair with HCVW. All other powers, losses and electrical values are illustrative.</p>
+              <dl>
+                <div><dt>Splitter → TX ring output</dt><dd>4.46 → 2.23 mW</dd></div>
+                <div><dt>TX vertical link → edge taper (1.5 dB)</dt><dd>2.08 → 1.47 mW</dd></div>
+                <div><dt>Fiber (0.2 dB) → RX taper (1.5 dB)</dt><dd>1.41 → 1.00 mW</dd></div>
+                <div><dt>RX vertical link → drop ring (1 dB)</dt><dd>0.927 → 0.736 mW</dd></div>
+                <div><dt>Ge detector at 0.8 A/W</dt><dd>0.589 mA</dd></div>
+                <div><dt>300 Ω TIA, ideal DC magnitude</dt><dd>177 mV</dd></div>
+              </dl>
+              <p>These mean powers and equivalent voltages do not predict a PAM4 eye opening. Targets of &lt;1 pJ/bit, ≤100 ns and post-FEC BER ≤10⁻²⁵ require separate validation. Geometry and animation timing are illustrative.</p>
+            </details>
+            <noscript><a href="photonic-link.mp4?v=edge10">Watch the 60-second tour</a></noscript>
           </div>
         </div>
       </div>
@@ -114,7 +138,6 @@
           <div class="paper-links">
             <a class="inline" href="https://ieeexplore.ieee.org/document/11731434">Read the journal article <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
             <a class="inline" href="#link" data-mirrors hidden>Explore the NMC and HCVW in 3D <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-            <a class="inline" href="#bandwidth" id="bw-jump" hidden>Compare link rates ↓</a>
           </div>
         </div>
         <aside aria-label="Design results">
@@ -126,63 +149,6 @@
           </dl>
         </aside>
       </article>
-      <section id="bandwidth" hidden aria-labelledby="bandwidth-title">
-        <div class="bw-intro">
-          <div><p class="bw-kicker">System design &nbsp; / &nbsp; Interactive model</p>
-            <h3 id="bandwidth-title">Where does the data slow down?</h3></div>
-          <p>One <a href="https://www.micron.com/products/memory/hbm/hbm3e">HBM3E stack</a> can deliver over 1.2 TB/s locally. Keep frequently used data near the GPU. See how much can cross the optical link when another chip needs it.</p>
-        </div>
-        <div class="bw-grid">
-          <div class="bw-inputs">
-            <label>Data route<select id="bw-path">
-              <option value="gpu">GPU → GPU</option><option value="cpu">GPU → CPU</option><option value="memory">GPU → remote memory</option>
-            </select></label>
-            <div class="bw-two">
-              <label>Data fibers<select id="bw-lanes"><option>4</option><option>8</option><option>16</option></select></label>
-              <label>Gb/s per fiber<select id="bw-rate"><option>25</option><option>32</option><option>50</option><option>100</option><option selected>200</option></select></label>
-              <label>Signaling<select id="bw-mod"><option>PAM4</option><option>NRZ</option></select></label>
-              <label>UCIe ×16 ports<select id="bw-ports" aria-describedby="bw-portinfo"><option>1</option><option>2</option><option>4</option><option>8</option></select></label>
-            </div>
-            <p id="bw-portinfo">Ports per endpoint at 32 GT/s per lane. The 3D tour shows four fibers.</p>
-            <div class="bw-wave"><div><strong id="bw-code"></strong><span>Example symbols</span></div>
-              <svg viewBox="0 0 320 61" role="img" aria-label="Illustrative optical levels by symbol">
-                <g id="bw-levels"></g><path id="bw-pulses" fill="none" stroke="#75e0fa" stroke-width="2.4" stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-          <div class="bw-chart" aria-live="polite" aria-atomic="true">
-            <p class="bw-kicker" id="bw-dest"></p>
-            <div class="bw-head"><strong id="bw-max"></strong><span id="bw-bytes"></span></div>
-            <div class="bw-track"><span>Optical capacity</span><b id="bw-opt"></b><div><i></i></div></div>
-            <div class="bw-track electrical"><span>Electrical I/O</span><b id="bw-elec"></b><div><i></i></div></div>
-            <p id="bw-insight"></p>
-            <p id="bw-route"></p>
-            <button id="bw-match" type="button"></button>
-          </div>
-        </div>
-        <div class="bw-stat">
-          <div><span>Symbol rate</span><strong id="bw-symbol"></strong></div>
-          <div><span>Ideal split loss</span><strong id="bw-loss"></strong></div>
-          <div><span>Density at <input id="bw-area" aria-label="Total interface area in square millimeters" type="number" min="0.000001" max="10000" step="any" value="1"> mm²</span><strong id="bw-density"></strong></div>
-        </div>
-        <div class="bw-targets"><strong>Design targets</strong><span>512 Gb/s</span><span>&lt;1 pJ/bit</span><span>≤100 ns</span><span>Post-FEC BER ≤10⁻²⁵</span></div>
-        <details>
-          <summary>Link budget, assumptions and sources</summary>
-          <div class="bw-notes">
-            <div><h4>What the numbers mean</h4>
-              <p>The one-way rate, energy, latency and bit error ratio after forward error correction (FEC) are design goals. The NMC simulations cover only an isolated vertical connection. The model does not predict BER or latency.</p>
-              <p id="bw-goal"></p>
-              <p>A continuous-wave laser on the TX photonic die feeds four silicon guides. The fiber array carries the modulated signals between the two engines. An ideal <a href="https://opg.optica.org/jlt/abstract.cfm?uri=jlt-39-19-6253">1×N splitter</a> divides the power by N. Add excess loss, coupling, modulation, both NMC links, filters and a margin for the receiver when sizing the laser.</p>
-            </div>
-            <div><h4>How the model works</h4>
-              <p>The packaging concept draws on <a href="https://pr.tsmc.com/english/news/3136">TSMC’s electrical die above a photonic die</a> and <a href="https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/">NVIDIA’s CPU–GPU connections</a>. I chose a bonded laser as an <a href="https://www.intel.com/content/www/us/en/newsroom/news/intel-unveils-first-integrated-optical-io-chiplet.html">on-chip light source</a>. The combined stack and example transfer are illustrative.</p>
-              <p>Raw optical rate equals fiber count × bit rate. One <a href="https://www.uciexpress.org/post/introduction-to-ucie-webinar-q-a-recap">UCIe ×16 port</a> supplies 64 GB/s per direction. The slower interface caps the route. Protocol overhead, error correction, contention and memory service time reduce useful throughput.</p>
-              <p>Density is the capped rate divided by your total interface area. The initial 1 mm² is an example. Account for all lanes and electronics in the area. Two stacked hops in series carry the same traffic.</p>
-              <p>The TX uses a <a href="https://opg.optica.org/abstract.cfm?uri=CLEOPR-2022-CWP12A_01">microring modulator</a>. A <a href="https://opg.optica.org/jlt/abstract.cfm?uri=jlt-38-1-67">Mach–Zehnder modulator</a> is another option. <a href="https://helpfiles.keysight.com/scopes/FlexDCA-UG/Content/Topics/Quick-Start/FlexDCA-fact-7.htm">PAM4 and NRZ</a> encode two and one bits per symbol respectively. The rate selector is arithmetic only. Device bandwidth and optical power require validation.</p>
-            </div>
-          </div>
-        </details>
-      </section>
       <div class="pair">
         <article>
           <p class="meta">Aug – Dec 2024</p>

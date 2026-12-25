@@ -47,7 +47,7 @@ h1 {font-size:min(5.19vw,79px);letter-spacing:-.068em;line-height:1.015; margin-
 .paused path+path,.large [data-expand] path+path {display:block}
 .stage {position:relative;isolation:isolate;aspect-ratio:16/9;flex-shrink:0;user-select:none;margin:0}
 .stage::before,.stage canvas,.stage video,.annotations {position:absolute;inset:0;width:100%;height:100%}
-.stage::before {content:"";background:url("photonic-link.jpg?v=stack9") center/cover;z-index:-1}
+.stage::before {content:"";background:url("photonic-link.jpg?v=edge10") center/cover;z-index:-1}
 .stage canvas {touch-action:pan-y;cursor:grab}
 .stage canvas:active {cursor:grabbing}
 .stage::before,.stage canvas,.stage video {
@@ -215,3 +215,71 @@ aside dd {font-weight:550;color:#005d78;letter-spacing:-.05em}
 .trace-readout.light-path {color:#84ebff}
 #link .flow-track circle {filter:drop-shadow(0 0 5px #fff)}
 @media(max-width:545px){.trace-readout {font-size:clamp(9px,2.75vw,12px)}}
+
+/* Route controls stay next to the projected signals in normal and expanded views. */
+.route-bar {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:9px;border-block:1px solid #22313c}
+#link .route-bar button {position:relative;display:grid;justify-items:start;text-align:left;gap:3px;padding:10px clamp(8px,1.3vw,24px) 12px;line-height:1.2;color:#e8f4fe;font-variant-numeric:tabular-nums}
+.route-bar button+button {box-shadow:inset 1px 0 #22313c}
+.route-bar span {font-size:clamp(.69rem,.88vw,.86rem);font-weight:600;letter-spacing:.035em;color:#b9cad5}
+.route-bar span::after {content:' ↗';font-weight:400;color:var(--beam)}
+.route-bar strong {color:var(--beam);font-size:clamp(1.14rem,1.48vw,1.5rem);line-height:1.2;letter-spacing:-.028em;font-weight:600}
+.route-bar button+button strong {color:var(--signal)}
+.route-bar small {color:#bdcdd8;font-size:clamp(.7rem,.86vw,.83rem)}
+#link .route-bar button:hover,#link .route-bar button[aria-pressed=true] {background:#102433}
+#link .route-bar button[aria-pressed=true] {box-shadow:inset 0 -2px var(--beam)}
+#link .route-bar button+button[aria-pressed=true] {box-shadow:inset 0 -2px var(--signal)}
+#link:not(.trace-mode) .chapters {grid-template-columns:1fr 1fr 1fr 1fr .76fr 1fr 1fr .8fr 1fr 1fr}
+#link .chapters button {min-height:36px}
+#link .caption {margin-top:8px}
+.stage-value {color:#7fe4fa;font-size:clamp(.77rem,1.01vw,.96rem);font-weight:550;line-height:1.42;margin:8px 0 0;white-space:normal;word-spacing:.055em}
+#link .link-description {color:#d1dce6;margin-top:6px}
+#link.route-mode .flow-track {display:block}
+#link.route-mode .chapters {display:none}
+#link .route-choices {display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+#link .route-choices button {color:var(--beam);font-size:.84rem;padding:7px 0;font-weight:600}
+#link .route-choices [data-upgrade] {border:1px solid #31647b;background:#092535;padding-inline:16px;border-radius:20px}
+#link .route-choices button:hover {color:white}
+#link .route-notes {margin:8px 0 0;color:#c5d6e3;font-size:.84rem;line-height:1.52}
+.route-notes summary {cursor:pointer;font-size:.76rem;color:#9bb0c0}
+.route-notes summary:hover {color:white}
+#link .route-notes p {margin:.8em 0;color:inherit}
+.route-notes a {color:var(--beam);text-decoration:underline;text-underline-offset:.16em}
+.route-notes dl {margin:0}
+.route-notes dl div {display:flex;flex-wrap:wrap;gap:0 10px;justify-content:space-between;padding:5px 0;border-top:1px solid #22313c}
+.route-notes dd {margin:0;color:var(--beam);font-variant-numeric:tabular-nums}
+#link.large>* {max-width:min(1250px,max(510px,calc((100dvh - 414px) * 16 / 9)))}
+html:not(.js) .route-bar span::after{content:none}
+@media(max-width:640px) {
+  #link:not(.trace-mode) .chapters {grid-template-columns:repeat(5,minmax(0,1fr))}
+  #link .route-bar button {padding:8px 6px 10px;gap:4px}
+  .route-bar small {font-size:clamp(.59rem,2.17vw,.74rem)}
+  .route-bar strong {font-size:clamp(.89rem,4vw,1.16rem)}
+  .route-bar span {font-size:clamp(.55rem,2.38vw,.71rem);letter-spacing:0}
+  .route-bar span::after {content:' ↗'}
+  .route-notes summary {font-size:.7rem}
+  .stage-value {font-size:.75rem}
+  #link .route-choices {gap:5px 13px}
+}
+@media(max-height:520px) and (min-aspect-ratio:3/2){
+  #link.large {grid-template-rows:auto auto auto auto;align-content:start;justify-content:start}
+  #link.large .stage {grid-area:1/1/5/2;position:sticky;top:0}
+  #link.large .tools {grid-area:1/2}
+  #link.large .route-bar {grid-area:2/2}
+  #link.large .route-bar button {padding:4px}
+  #link.large .route-bar span {font-size:9px}
+  #link.large .route-bar span::after {content:''}
+  #link.large .route-bar small {display:none}
+  #link.large .route-bar strong {font-size:12px}
+  #link.large:not(.trace-mode) .chapters {grid-area:3/2;grid-template-columns:repeat(5,1fr)}
+  #link.large .caption {grid-area:4/2}
+}
+
+.path-rate {display:none;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:2%;font:600 clamp(.62rem,1.03vw,1.05rem)/1.4 "Segoe UI",system-ui,sans-serif;color:#ffce8d;text-shadow:0 1px 5px #000;pointer-events:none}
+#link.route-mode .path-rate,#link.demo-flow .flow-track {display:block}
+#link:has([data-route="gpu"][aria-pressed="true"]) .path-rate {color:var(--beam)}
+#link.route-mode .flow-track polyline:first-of-type {stroke-width:4}
+#link .route-bar button:focus-visible {outline:2px solid var(--beam);outline-offset:-2px}
+@media(max-width:545px) {
+  .route-mode .callout {font-size:9px}
+  .path-rate {top:0}
+}

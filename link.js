@@ -102,7 +102,7 @@ async function createRenderer(){
   const depth=texture(true),color=texture(false);
   const bind=(slot,t)=>{gl.activeTexture(gl.TEXTURE0+slot);gl.bindTexture(gl.TEXTURE_2D,t)};
   let fb,w,h;
-  return (cam,time)=>{
+  return (cam,time,bank=-1)=>{
     const width=16*Math.round(clamp(stage.clientWidth*Math.max(1.4,devicePixelRatio),640,1680)/16);
     if(w!==width){
       w=canvas.width=width;h=canvas.height=w*9/16;
@@ -112,7 +112,7 @@ async function createRenderer(){
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.enable(gl.DEPTH_TEST);gl.clearColor(.011,.02,.03,1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);gl.useProgram(mesh);gl.bindVertexArray(vao);
-    bind(2,sm);matrix(mesh,'vp',cam.matrix);gl.uniform3fv(loc(mesh,'eye'),cam.eye);gl.uniform1f(loc(mesh,'time'),time);
+    bind(2,sm);matrix(mesh,'vp',cam.matrix);gl.uniform3fv(loc(mesh,'eye'),cam.eye);gl.uniform1f(loc(mesh,'time'),time);gl.uniform1f(loc(mesh,'bank'),bank);
     gl.uniform1f(loc(mesh,'detail'),clamp((5.98-cam.d*.75)/1.3,0,1));
     gl.drawElements(gl.TRIANGLES,opaque,gl.UNSIGNED_INT,0);
     // The centerlines and electronics write depth. The silicon and air boundaries show through.
@@ -130,15 +130,79 @@ async function createRenderer(){
 const chapters=[{"title":"How 64 bytes travel between GPUs","body":"GPU A reads a block from local memory. Drivers turn bits into optical pulses, four external fibers carry them to package B, and its receiver reconstructs the block.","tags":[["GPU A",-8.395,2.85,5.02,24,13],["GPU B",8.395,2.85,5.02,76,13],["Off-chip · 4 × 200 Gb/s",0,-3.46,0.16,50,89]],"metric":"4 × 16 B   ·   800 Gb/s optical capacity   ·   100 GB/s"},
 {"title":"Two electrical paths to the GPU","body":"A CPU can schedule a transfer over the local chip link. The GPU reads 64 B from its own HBM over a wider memory bus. Reusing data here saves trips across the slower optical link.","tags":[["CPU · 450 GB/s",-13.43,2.85,4.94,20,15],["HBM · 4.9 TB/s",-10.3,1.715,5.16,36,85],["GPU",-8.395,2.85,5.02,75,15]],"metric":"GH200 peak   ·   CPU 450 GB/s each way   ·   HBM 4.9 TB/s total"},
 {"title":"One port leaves the fibers waiting","body":"The GPU feeds port A over 16 electrical lanes at 32 GT/s. The electronic die splits 512 Gb/s across four drivers. That supplies just 64% of the fiber capacity. Port B is the upgrade.","tags":[["Port A",-9.055,0.816,4.9,18,14],["Port B",-7.735,0.816,4.9,82,17],["TX electronics",-8.395,-0.13,3.18,78,64]],"metric":"UCIe ×16   ·   512 Gb/s one way   ·   128 Gb/s per driver"},
-{"title":"Light starts on the chip","body":"A bonded III–V laser supplies continuous light to a silicon waveguide. A 1×4 splitter shares the power between four rings. The laser carries no data yet.","tags":[["CW laser",-13.97,-1.71,2.53,17,79],["1×4 splitter",-13.02,-1.71,2.28,35,17],["Silicon guide",-11.48,-2.14,2.28,73,81]],"metric":"Example   ·   20 mW in   ·   0.5 dB excess loss   ·   4.46 mW per guide"},
-{"title":"Four rings write four streams","body":"Each driver changes a microring’s transmission. Four power levels encode two bits per symbol with PAM4. At 100 GBd, each lane supports 200 Gb/s raw. An NRZ lane would need 200 GBd.","tags":[["Driver",-9.39,-1.774,2.35,15,76],["TX ring",-7.78,-0.914,2.28,79,29],["Data light",-6.9,-2.14,2.28,81,90]],"metric":"Example   ·   1 Vpp drive   ·   3 dB average loss   ·   2.23 mW per lane"},
-{"title":"Light changes silicon layers","body":"An upper nano-mirror coupler (NMC) turns light into the hollow-core vertical waveguide (HCVW). A second NMC directs it along the lower silicon guide to the chip edge. Four air holes surround the guiding region.","tags":[["Upper NMC",-5.73,-3.053,2.28,22,36],["HCVW",-5.73,-3.05,1.44,79,28],["Lower NMC",-5.73,-3.053,0.6,22,65]],"metric":"0.31 dB simulated per vertical link   ·   2.23 → 2.08 mW example"},
-{"title":"Four fibers cross the package gap","body":"At the left facet, a silicon taper couples light into an external fiber. The right taper returns it to silicon. With one port, each fiber averages 128 Gb/s. Two ports at each end can supply the full 200 Gb/s.","tags":[["TX edge",-5.05,-1.69,0.6,20,15],["200 Gb/s each",0,-3.46,0.16,50,87],["RX edge",5.05,-1.69,0.6,80,15]],"metric":"Per lane   ·   1.47 mW launched   ·   1.41 mW received   ·   1.00 mW on chip"},
-{"title":"From photons to current to voltage","body":"A second vertical link raises the light to the RX ring. It drops the signal into a germanium photodetector. The transimpedance amplifier (TIA) turns photocurrent into voltage for the decision circuit.","tags":[["Ge detector",7.616,-1.408,2.35,23,78],["RX ring",9.04,-2.634,2.28,78,83],["TIA",6.85,-0.792,2.36,13,20]],"metric":"Per lane example   ·   0.736 mW → 0.589 mA → 177 mV equivalent"},
+{"title":"Light starts on the chip","body":"A bonded III–V laser supplies continuous light to a silicon waveguide. A 1×4 splitter shares the power between four rings. The laser carries no data yet.","tags":[["Laser · 25.18 mW",-13.97,-1.71,2.53,17,79],["Taper · 20 mW",-13.02,-1.71,2.28,35,17],["4.46 mW each",-11.48,-2.14,2.28,73,81]],"metric":"Example   ·   1 dB taper   ·   6.02 dB split + 0.5 dB excess   ·   4.46 mW per guide"},
+{"title":"Four rings write four streams","body":"Each driver changes a microring’s transmission. Four power levels encode two bits per symbol with PAM4. At 100 GBd, each lane supports 200 Gb/s raw. An NRZ lane would need 200 GBd.","tags":[["Driver",-9.39,-1.774,2.35,15,76],["TX ring",-7.78,-0.914,2.28,79,29],["2.23 mW",-6.9,-2.14,2.28,81,90]],"metric":"Example   ·   1 Vpp drive   ·   3 dB average loss   ·   2.23 mW per lane"},
+{"title":"Light changes silicon layers","body":"An upper nano-mirror coupler (NMC) turns light into the hollow-core vertical waveguide (HCVW). A second NMC directs it along the lower silicon guide to the chip edge. Four air holes surround the guiding region.","tags":[["Upper NMC",-5.73,-3.053,2.28,22,36],["HCVW",-5.73,-3.05,1.44,79,28],["Lower NMC",-5.73,-3.053,0.6,22,65]],"metric":"0.311 dB per vertical link at 1550 nm (simulated)   ·   2.23 → 2.08 mW example"},
+{"title":"Four fibers cross the package gap","body":"At the left facet, a silicon taper couples light into an external fiber. The right taper returns it to silicon. With one port, each fiber averages 128 Gb/s. Two ports at each end can supply the full 200 Gb/s.","tags":[["TX edge",-5.05,-1.69,0.6,20,15],["200 Gb/s each",0,-3.46,0.16,50,87],["RX edge",5.05,-1.69,0.6,80,15]],"metric":"Per lane   ·   1.47 mW launched   ·   1.41 mW received   ·   0.995 mW on chip"},
+{"title":"From photons to current to voltage","body":"A second vertical link raises the light to the RX ring. It drops the signal into a germanium photodetector. The transimpedance amplifier (TIA) turns photocurrent into voltage for the decision circuit.","tags":[["Ge · 0.736 mW",7.616,-1.408,2.35,23,78],["RX ring · 1 dB",9.04,-2.634,2.28,78,83],["TIA · 177 mV",6.85,-0.792,2.36,13,20]],"metric":"Per lane example   ·   0.736 mW → 0.589 mA → 177 mV equivalent"},
 {"title":"The second GPU writes to memory","body":"Receiver logic restores the four 16-byte streams. They cross the receiving UCIe interface and GPU B writes 64 B into local HBM. The host CPU stays out of this data path.","tags":[["RX ports",8.395,0.816,4.9,32,81],["GPU B",8.395,2.85,5.01,28,14],["HBM",10.3,2.85,5.17,62,15]],"metric":"One port   ·   512 Gb/s = 64 GB/s   ·   1 ns to serialize 64 B"},
-{"title":"A second port unlocks the full link","body":"Use two ports at both ends and distribute traffic across them. The electrical ceiling reaches 1,024 Gb/s, so the four fibers now set the limit at 800 Gb/s. That is 56.25% more raw bandwidth.","tags":[["2 × UCIe",-8.395,0.816,4.9,22,15],["2 × UCIe",8.395,0.816,4.9,78,15],["4 × 200 Gb/s",0,-3.46,0.16,50,85]],"metric":"At 1 mm² per endpoint   ·   0.512 → 0.800 Tb/s/mm²   ·   +56.25%"}];
+{"title":"A second port unlocks the full link","body":"Use two ports at both ends and distribute traffic across them. The electrical ceiling reaches 1,024 Gb/s, so the four fibers now set the limit at 800 Gb/s. That is 56.25% more raw bandwidth.","tags":[["2 × UCIe",-8.395,0.816,4.9,22,15],["2 × UCIe",8.395,0.816,4.9,78,15],["4 × 200 Gb/s",0,-3.46,0.16,50,85]],"metric":"At 1 mm² per endpoint   ·   0.512 → 0.800 Tb/s/mm²   ·   +56.25%"},
+{"title":"49 parallel links match the raw rate","metric":"49 × 800 Gb/s = 39.2 Tb/s   ·   196 fibers at 200 Gb/s","body":"Each lit group has four vertical paths at one endpoint. Two NMCs and an HCVW let each lane change layers. Each group still needs four external fibers and two UCIe ports per end. With 90% payload efficiency, reaching 39.2 Tb/s of useful data takes 55 groups.","tags":[]},
+{"title":"How much bandwidth fits in a square millimeter?","metric":"39.2 Tb/s ÷ 49 mm² = 0.800 Tb/s/mm²   ·   assumed endpoint area","body":"At 3 µm pitch, 196 vertical paths occupy 0.001764 mm² of ideal grid area. That gives a geometric limit of about 22.2 Pb/s/mm² at 200 Gb/s per path. Lasers, electronics, fan-out and fiber attachment take additional space. Actual density needs a complete layout.","tags":[]},
+{"title":"From the laser to one fiber","metric":"25.18 mW → 1.47 mW   ·   12.33 dB to one fiber","body":"A 1 dB input taper delivers 20 mW to the silicon guide. The splitter shares that power four ways, with 0.5 dB excess loss. Follow one branch through the TX ring, both NMCs and the HCVW and the edge taper.","tags":[]},
+{"title":"Where the optical power goes","metric":"25.18 mW → 0.736 mW per detector   ·   15.34 dB end to end","body":"This includes 6.02 dB from dividing the light four ways. Summing all four detectors gives 2.94 mW, or 9.32 dB of loss. At 49 links, 49 lasers emit 1.23 W of optical power and 196 detectors receive 144 mW in total. Electrical power depends on laser efficiency and circuit design.","tags":[]}];
+const powers=[[["Laser","25.18","Source"],["Si taper","20.00","1 dB"],["1×4 split","4.46","6.52 dB"],["TX ring","2.23","3 dB"],["NMC pair","2.08","0.311 dB"],["TX edge","1.47","1.5 dB"]],[["Fiber","1.41","0.2 dB"],["RX edge","0.995","1.5 dB"],["NMC pair","0.926","0.311 dB"],["RX ring","0.736","1 dB"]]];
+const powerPosition=[
+  [[-13.97,-1.71,2.42],[-13.21,-1.71,2.28],[-11.7,-.42,2.28],[-7.78,-.054,2.28],[-5.73,-.42,1.44],[-5.05,.03,.60]],
+  [[4.45,.03,.6],[5.05,.03,.6],[5.73,-.42,1.44],[9.04,-.054,2.28]]
+];
+function litGroups(i,t){return i===10?Math.min(49,1+Math.floor(Math.max(0,t-.44)*15)):i===11?49:-1}
+const panel=document.createElement('div');
+panel.className='array-info';
+panel.setAttribute('aria-hidden','true');
+stage.append(panel);
+let lastMark=-1;
+function setupPanel(i){
+  lastMark=-1;
+  panel.hidden=!!(i<10||tracing||focusPath);
+  panel.replaceChildren();
+  if(panel.hidden)return;
+  if(i===10){
+    panel.innerHTML='<div class="bank-values"><span>One endpoint</span><strong></strong><div class="fill"><i></i></div><div>HBM peak <b>39.2 Tb/s</b></div><div>800 Gb/s links <b></b></div><div>200 Gb/s lanes <b></b></div><div>×16 ports <b></b></div></div>';
+  }else if(i===11){
+    panel.innerHTML='<div class="bank-values areas"><span>Vertical cells only</span><strong>22.2 Pb/s/mm²</strong>14 × 14 at 3 µm pitch<hr><span>Full endpoint</span><strong>0.8 Tb/s/mm²</strong>49 mm² assumed</div><span class="pitch">3 µm</span>';
+  }else{
+    const rows=powers[i-12];
+    const items=rows.map(([label,power,loss])=>'<div><span>'+label+'</span><b>'+power+' mW</b><em>'+loss+'</em></div>');
+    panel.innerHTML='<div class="budget-row">'+items.join('')+'</div><span class="power-tip"></span><span class="power-head"></span>';
+  }
+}
+function pin(which,xyz,m){
+  const [x,y,,w]=m.map(row=>dot(row,[...xyz,1]));
+  which.style.left=(50+50*x/w)+'%';which.style.top=(50-50*y/w)+'%';
+}
+function refreshPanel(i,t,m){
+  if(panel.hidden)return;
+  panel.style.opacity=tween||manual?'0':i===10?String(1-smooth((t-4.25)/.5)):'1';
+  if(i===10){
+    const n=litGroups(i,t);
+    if(n===lastMark)return;
+    lastMark=n;
+    panel.querySelector('strong').textContent=(n*.8).toFixed(1)+' Tb/s';
+    panel.querySelector('.fill i').style.width=(100*n/49)+'%';
+    const vals=panel.querySelectorAll('b');
+    [n,n*4,n*2].forEach((k,j)=>vals[j+1].textContent=k);
+  }else if(i===11){
+    if(m)pin(panel.querySelector('.pitch'),[-2.298,-3.12,-9.918],m);
+  }else{
+    const rows=powers[i-12];
+    const step=Math.min(rows.length-1,Math.floor(Math.max(0,t-.12)*rows.length/4.35));
+    const tip=panel.querySelector('.power-tip');
+    const head=panel.querySelector('.power-head');
+    if(step!==lastMark){
+      lastMark=step;
+      const stops=panel.querySelector('.budget-row').children;
+      for(let j=0;j<stops.length;j++)stops[j].classList.toggle('reading',j===step);
+      const [key,pow]=rows[step];
+      head.textContent=(i===12?'TX   ·   ':'RX   ·   ')+key+'   '+pow+' mW';
+    }
+    tip.hidden=!m||t>4.33;
+    if(!tip.hidden)pin(tip,powerPosition[i-12][step],m);
+  }
+}
+
 function shotAt(time){
-  const i=Math.floor(time/6)%chapters.length, local=time%6;
+  const i=Math.floor(time/6)%chapters.length, local=(time%6)*([9,11].includes(i) ? .722 : 1);
   const start=local<4.33?model.shots[i][0]:model.shots[i][1];
   const end=local<4.33?model.shots[i][1]:model.shots[(i+1)%chapters.length][0];
   const t=smooth(local<4.33?local/4.33:(local-4.33)/1.67);
@@ -221,6 +285,7 @@ function focusRoute(name){
   for(const el of pathButtons)el.setAttribute('aria-pressed',String(el.dataset.route===name));
   actionRow.hidden=!name;
   upgrade.hidden=name!=='gpu';
+  root.querySelector('[data-scale]').hidden=name==='cpu';
   upgrade.setAttribute('aria-pressed',String(dual));
   upgrade.textContent=dual?'Compare one port':'Activate two ports';
   gpuRoute.querySelector('strong').textContent=name==='gpu'&&!dual?'512 Gb/s':'800 Gb/s';
@@ -235,6 +300,10 @@ function focusRoute(name){
   if(videoMode)fallback.currentTime=tourTime;
   requestRefresh();
 }
+root.querySelector('[data-scale]').addEventListener('click',()=>{
+  focusRoute('');setPlaying(!reduced.matches&&!limited);
+  choose(10);tabs[10].focus({preventScroll:true});
+});
 function resumeTour(i=0){
   focusRoute('');choose(i);
 }
@@ -319,7 +388,13 @@ function changeChapter(i){
   root.querySelector('.link-description').textContent=tracing?transfer[i][1]:scene.body;
   stageValue.textContent=tracing?rates[i]:scene.metric;
   root.querySelector('.counter').textContent=focusPath?(focusPath==='gpu'?'MODEL':'GH200'):
-    String(i+1).padStart(2,'0')+' / '+(tracing?'09':'10');
+    String(i+1).padStart(2,'0')+' / '+(tracing?'09':'14');
+  setupPanel(i);
+  // While inspecting the array, show the aggregate next to the memory peak.
+  const scaled=!tracing&&!focusPath&&(i===10||i===11);
+  gpuRoute.querySelector('span').textContent=scaled?'GPU → GPU ×49':'GPU → GPU';
+  gpuRoute.querySelector('strong').textContent=scaled?'39.2 Tb/s':dual?'800 Gb/s':'512 Gb/s';
+  gpuRoute.querySelector('small').textContent=scaled?'4.9 TB/s · raw':dual?'100 GB/s · raw':'64 GB/s · raw';
   labelLayer.replaceChildren();
   if(tracing){
     routeValue.textContent=rates[i];
@@ -378,10 +453,10 @@ function choose(i){
     clock=i*2+(playing?0:1.1);
     manual=tween=null;changeChapter(i);requestRefresh();return;
   }
-  if(draw&&playing&&!reduced.matches){
+  if(draw&&playing&&!reduced.matches&&i<10&&current<10&&shotAt(tourTime)[2]>-6){
     tween={start:performance.now(),from:manual||shotAt(tourTime),to:model.shots[i][0]};
   }else tween=null;
-  manual=null;tourTime=i*6+(playing?0:1.6);
+  manual=null;tourTime=i*6+(playing?0:i===10?3.95:i===13?3.81:1.6);
   if(videoMode){
     if(fallback.readyState===0 && fallback.preload==='none'){
       fallback.preload='auto';fallback.load();
@@ -410,7 +485,8 @@ function tick(now){
       if(q>=1)tween=null;
     }
     const cam=route&&camera(route);
-    if(draw)draw(cam,lightTime);
+    if(draw)draw(cam,lightTime,litGroups(i,tourTime%6));
+    refreshPanel(i,tourTime%6,cam?.matrix);
     if(tracing&&cam)routeProgress(cam.matrix,i,(clock%2)/2);
     else if(focusPath&&cam&&model?.routes){
       const phase=focusPath==='gpu'?(routeClock%9):routeClock/2%1;
@@ -504,26 +580,27 @@ function videoPlayer(){
   helper.textContent='Select a stage to jump ahead';
   canvas.hidden=true;fallback.hidden=false;fallback.muted=true;
   if(!limited)fallback.preload='metadata';
-  fallback.src='photonic-link.mp4?v=edge10';
+  fallback.src='photonic-link.mp4?v=lanes14';
   fallback.addEventListener('loadedmetadata',()=>{fallback.currentTime=tourTime;updateVideo();requestRefresh()},{once:true});
   fallback.addEventListener('error',()=>{setPlaying(false);motion.hidden=true;root.classList.add('still');helper.textContent='Select a stage to read the signal path';});
   ready=true;updateVideo();requestRefresh();
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();videoPlayer();});
 syncButton();changeChapter(0);
-function openNmc(){
+function openScene(){
   if(['#gpu','#cpu','#hbm'].includes(location.hash)){
     focusRoute(location.hash.slice(1));
     requestAnimationFrame(()=>root.scrollIntoView({block:'center',behavior:'instant'}));return;
   }
-  if(!['#nmc','#bottleneck'].includes(location.hash))return;
+  const sceneIndex=tabs.findIndex(tab=>tab.id&&'#'+tab.id===location.hash);
+  if(sceneIndex<0)return;
   if(focusPath)focusRoute('');
   if(tracing)traceMode(false);
-  setPlaying(false);choose(location.hash==='#nmc'?5:9);
+  setPlaying(false);choose(sceneIndex);
   requestAnimationFrame(()=>root.scrollIntoView({block:'center',behavior:'instant'}));
 }
-openNmc();
-window.addEventListener('hashchange',openNmc);
+openScene();
+window.addEventListener('hashchange',openScene);
 if(researchLink){
   researchLink.hidden=false;
   researchLink.addEventListener('click',e=>{
@@ -535,7 +612,7 @@ if(researchLink){
 }
 createRenderer().then(renderer=>{
   if(videoMode)return;
-  draw=renderer;ready=true;draw(camera(shotAt(tourTime)),lightTime);
+  draw=renderer;ready=true;draw(camera(shotAt(tourTime)),lightTime,litGroups(current,tourTime%6));
   root.classList.add('interactive');
   traceButton.hidden=!model.routes;
   function linkTrace(){

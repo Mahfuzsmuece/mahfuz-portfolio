@@ -13,13 +13,13 @@
   <meta property="og:image" content="https://mahfuzsmuece.github.io/mahfuz-portfolio/photonic-link.jpg">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="styles.css?v=optical1">
-  <link rel="preload" href="photonic-link.jpg?v=edge10" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="tour.css?v=edge10">
+  <link rel="preload" href="photonic-link.jpg?v=lanes14" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="tour.css?v=lanes14">
   <link rel="stylesheet" href="films.css?v=cleanroom">
   <script src="script.js?v=202612" defer></script>
   <script src="films.js" defer></script>
-  <script src="link-model.js?v=edge10" defer></script>
-  <script src="link.js?v=edge10" defer></script>
+  <script src="link-model.js?v=lanes14" defer></script>
+  <script src="link.js?v=lanes14" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
@@ -77,7 +77,7 @@
           </div>
           <div class="stage">
             <canvas width="1280" height="720" aria-label="Two separate packages, each with a CPU, GPU and HBM. Electrical signals travel in copper and light in silicon. Four external optical fibers connect the package edges." role="img"></canvas>
-            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg?v=edge10" aria-label="Photonic interconnect animation"></video>
+            <video hidden muted loop playsinline preload="none" poster="photonic-link.jpg?v=lanes14" aria-label="Photonic interconnect animation"></video>
             <div class="annotations" aria-hidden="true"></div>
           </div>
           <div class="route-bar" role="group" aria-label="Select a data path to animate">
@@ -95,33 +95,42 @@
             <button type="button" data-step>Fibers</button>
             <button type="button" data-step>RX</button>
             <button type="button" data-step>Store</button>
-            <button type="button" data-step id="bottleneck">Limits</button>
+            <button type="button" data-step id="bottleneck">Ports</button>
+            <button type="button" data-step id="parallel">49 links</button>
+            <button type="button" data-step id="density">Density</button>
+            <button type="button" data-step id="power">TX power</button>
+            <button type="button" data-step id="loss">RX loss</button>
           </div>
           <div class="caption">
-            <div class="caption-heading"><span class="counter">01 / 10</span><h2 class="link-title">How 64 bytes travel between GPUs</h2></div>
+            <div class="caption-heading"><span class="counter">01 / 14</span><h2 class="link-title">How 64 bytes travel between GPUs</h2></div>
             <p class="stage-value">4 × 16 B · 800 Gb/s optical capacity · 100 GB/s</p>
             <p class="link-description">GPU A reads a block from local memory. Four external fibers carry the data to package B, where a receiver reconstructs it.</p>
             <div class="route-choices" hidden>
               <button type="button" data-upgrade aria-pressed="true">Use one port</button>
+              <button type="button" data-scale>See 49 links</button>
               <button type="button" data-return>Return to tour ↗</button>
             </div>
             <details class="route-notes">
               <summary>Optical concept · GH200 peak references · Signal values &amp; sources</summary>
               <p><b>Local electrical routes.</b> The <a href="https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/">NVIDIA Grace Hopper CPU link</a> reaches 450 GB/s per direction, or 900 GB/s combined. <a href="https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/">GH200 with 144 GB HBM3e</a> reaches 4.9 TB/s across the GPU’s memory stacks. These are independent reference peaks. One byte (B) equals eight bits (b).</p>
               <p><b>Remote optical route.</b> The concept combines <a href="https://pr.tsmc.com/english/news/3136">stacked electronic and photonic dies</a> with an <a href="https://www.intel.com/content/www/us/en/newsroom/news/intel-unveils-first-integrated-optical-io-chiplet.html">integrated laser</a>. Only the modulated data leaves the package. Each <a href="https://www.uciexpress.org/post/introduction-to-ucie-webinar-q-a-recap">UCIe ×16 port at 32 GT/s</a> supplies 512 Gb/s per direction. Two ports at each end can feed four 200 Gb/s lanes. The 800 Gb/s one-way ceiling assumes adequate electronics and memory service. Framing, FEC and contention reduce throughput.</p>
-              <p><b>Bandwidth density.</b> Divide the lower of total fiber capacity and electrical capacity by total interface area at one endpoint. At an assumed 1 mm², one port yields 0.512 Tb/s/mm² and two yield 0.800 Tb/s/mm². More ports improve density only if area grows by less than 56.25%.</p>
-              <p><b>Example optical budget, per lane.</b> Assume 20 mW in the input guide, shared equally with 0.5 dB excess loss. Assume a 1 V peak-to-peak driver and 3 dB average modulation loss. The <a href="https://ieeexplore.ieee.org/document/11731434">isolated vertical link simulation</a> supplies 0.31 dB per NMC pair with HCVW. All other powers, losses and electrical values are illustrative.</p>
+              <p><b>Scaling to the HBM reference.</b> One 800 Gb/s link carries about 2% of 39.2 Tb/s. If the entire memory stream had to cross the gap, 49 links would match its raw rate in one direction. That takes 196 fibers, 196 modulators and 196 detectors. Each endpoint needs 196 vertical connections, 392 across the pair. At two dedicated ×16 ports per link, each endpoint needs 98 ports. An ideal shared pool would need at least 77. With 90% payload efficiency, 55 four-lane links would be needed instead. The two rates describe different workloads. Keeping repeated reads in HBM reduces the required off-chip traffic.</p>
+              <p><b>What the NMC and HCVW enable.</b> At the <a href="https://opg.optica.org/jlt/abstract.cfm?uri=jlt-44-23-10291">published 3 µm pitch</a>, each NMC–HCVW–NMC connection changes planes in one grid cell. Fourteen cells per side take 42 × 42 µm including edge margins. Multiplying 196 cells by an assumed 200 Gb/s gives a geometric density of 22.2 Pb/s/mm². This idealized array shows local connections. Complete routing, electrical supply, crosstalk, attachment and heat removal still require validation.</p>
+              <p><b>Full bandwidth density.</b> At 1 mm² per four-lane engine, the 49 engines occupy 49 mm² at one endpoint. The result is 39.2 ÷ 49 = 0.8 Tb/s/mm². The actual density depends on layout. Replication alone increases the total rate and area proportionally.</p>
+              <p><b>Example optical budget at 1550 nm.</b> Assume a 25.18 mW laser and 1 dB input taper. The 20 mW arriving in the waveguide is shared four ways. Each branch receives 5 mW ideally, then 4.46 mW after 0.5 dB excess loss. Assume a 1 V peak-to-peak driver and 3 dB average modulation loss. <a href="https://opg.optica.org/jlt/abstract.cfm?uri=jlt-44-23-10291">Table II of my JLT paper</a> gives 0.311 dB per isolated simulated vertical connection, including both NMCs and the HCVW. Using it twice assumes independent links. All other values are examples. Additional waveguide, connector and margin losses are omitted.</p>
               <dl>
+                <div><dt>Laser → input taper (1 dB)</dt><dd>25.18 → 20 mW</dd></div>
                 <div><dt>Splitter → TX ring output</dt><dd>4.46 → 2.23 mW</dd></div>
                 <div><dt>TX vertical link → edge taper (1.5 dB)</dt><dd>2.08 → 1.47 mW</dd></div>
-                <div><dt>Fiber (0.2 dB) → RX taper (1.5 dB)</dt><dd>1.41 → 1.00 mW</dd></div>
-                <div><dt>RX vertical link → drop ring (1 dB)</dt><dd>0.927 → 0.736 mW</dd></div>
+                <div><dt>Fiber (0.2 dB) → RX taper (1.5 dB)</dt><dd>1.41 → 0.995 mW</dd></div>
+                <div><dt>RX vertical link → drop ring (1 dB)</dt><dd>0.926 → 0.736 mW</dd></div>
                 <div><dt>Ge detector at 0.8 A/W</dt><dd>0.589 mA</dd></div>
                 <div><dt>300 Ω TIA, ideal DC magnitude</dt><dd>177 mV</dd></div>
               </dl>
+              <p><b>End-to-end loss.</b> The laser-to-detector ratio is 15.34 dB per branch, including 6.02 dB for sharing. Summing the four detectors gives 2.94 mW and 9.32 dB loss. Across all 49 links the sources emit 1.23 W of light and the detectors receive 144 mW. This excludes the electrical power required to operate the system.</p>
               <p>These mean powers and equivalent voltages do not predict a PAM4 eye opening. Targets of &lt;1 pJ/bit, ≤100 ns and post-FEC BER ≤10⁻²⁵ require separate validation. Geometry and animation timing are illustrative.</p>
             </details>
-            <noscript><a href="photonic-link.mp4?v=edge10">Watch the 60-second tour</a></noscript>
+            <noscript><a href="photonic-link.mp4?v=lanes14">Watch the 84-second tour</a></noscript>
           </div>
         </div>
       </div>

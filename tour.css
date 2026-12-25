@@ -47,7 +47,7 @@ h1 {font-size:min(5.19vw,79px);letter-spacing:-.068em;line-height:1.015; margin-
 .paused path+path,.large [data-expand] path+path {display:block}
 .stage {position:relative;isolation:isolate;aspect-ratio:16/9;flex-shrink:0;user-select:none;margin:0}
 .stage::before,.stage canvas,.stage video,.annotations {position:absolute;inset:0;width:100%;height:100%}
-.stage::before {content:"";background:url("photonic-link.jpg?v=edge10") center/cover;z-index:-1}
+.stage::before {content:"";background:url("photonic-link.jpg?v=lanes14") center/cover;z-index:-1}
 .stage canvas {touch-action:pan-y;cursor:grab}
 .stage canvas:active {cursor:grabbing}
 .stage::before,.stage canvas,.stage video {
@@ -282,4 +282,74 @@ html:not(.js) .route-bar span::after{content:none}
 @media(max-width:545px) {
   .route-mode .callout {font-size:9px}
   .path-rate {top:0}
+}
+
+/* The array and optical budget share the 3D stage in all viewport sizes. */
+#link:not(.trace-mode) .chapters,
+#link.large:not(.trace-mode) .chapters {grid-template-columns:repeat(20,minmax(0,1fr));gap:2px}
+#link:not(.trace-mode) .chapters button {grid-column:span 2}
+#link:not(.trace-mode) .chapters button:nth-child(n+11) {grid-column:span 5;font-size:.94em;background:#0b1721;border-radius:3px;font-weight:600}
+#link:not(.trace-mode) .chapters button:nth-child(n+11):hover,
+#link:not(.trace-mode) .chapters button:nth-child(n+11)[aria-pressed=true] {background:#0f2b3c}
+#link .route-choices [data-scale] {padding-inline:14px;background:#0f2839;border-radius:20px}
+.array-info {pointer-events:none;position:absolute;inset:0;overflow:hidden;container-type:inline-size;font-variant-numeric:tabular-nums}
+.bank-values {position:absolute;top:50%;transform:translateY(-50%);right:3.6%;width:35%;padding:2.4% 2%;border:1px solid #58849c82;border-radius:1.4cqw;background:#04111af5;color:#dcebf3;font:500 1.72cqw/1.4 "Segoe UI",system-ui,sans-serif;box-shadow:0 1cqw 4cqw #0004}
+.bank-values span {display:block;font:600 1.5cqw/1.4 Consolas,monospace;color:var(--beam);letter-spacing:.08em;text-transform:uppercase}
+.bank-values strong {display:block;font-size:4.28cqw;letter-spacing:-.037em;margin:.16em 0;color:white;line-height:1.2}
+.bank-values div {display:flex;justify-content:space-between;align-items:center;padding:.8cqw 0;border-bottom:1px solid #ffffff18}
+.bank-values .fill {padding:0;margin:1.25cqw 0 .55cqw;height:.55cqw;background:#295067;border:0;border-radius:1cqw;overflow:hidden}
+.fill i {height:100%;background:var(--beam)}
+.bank-values b {font-size:1.98cqw;color:var(--beam)}
+.bank-values .fill+div b {color:var(--signal)}
+.bank-values div:last-child {border-bottom:none}
+.bank-values.areas {line-height:1.6}
+.areas strong {font-size:3.48cqw}
+.areas hr {border:none;border-top:1px solid #39526a;margin:2.1cqw 0}
+.areas hr+span {color:var(--signal)}
+.pitch,.power-tip,.power-head {position:absolute;transform:translate(-50%,-50%);left:30%;top:66%;background:#031723ef;font-weight:600;color:white;font-size:1.9cqw;border-radius:.55cqw;padding:.15cqw .8cqw;white-space:nowrap}
+.pitch::before,.pitch::after {content:"";position:absolute;top:50%;height:1.28cqw;width:3.9cqw;border-inline-end:2px solid var(--beam);right:100%;transform:translateY(-50%) rotate(180deg);background:linear-gradient(transparent 42%,white 42% 58%,transparent 58%)}
+.pitch::after {left:100%;transform:translateY(-50%)}
+.budget-row {display:flex;position:absolute;width:95%;left:2.5%;bottom:4%;border-radius:1.2cqw;background:#05101af5;border:1px solid #34566d;padding:.9cqw .6cqw;box-shadow:0 0 4cqw #0008}
+.budget-row div {position:relative;display:grid;gap:.24cqw;flex:1;text-align:center;align-content:center;font-size:1.76cqw;font-weight:600;color:#dceff8;line-height:1.22;border-radius:.66cqw;padding:.6cqw 0}
+.budget-row div:not(:last-child)::after {content:"›";position:absolute;right:-.38cqw;top:45%;transform:translateY(-50%);font-size:2.2cqw;color:#74c7e2}
+.budget-row b {font-weight:620;font-size:2.12cqw;letter-spacing:-.025em;color:white}
+.budget-row em {color:var(--signal);font-size:1.65cqw;font-style:normal}
+.budget-row .reading {background:#103548;box-shadow:inset 0 0 0 1px #6de5ff;color:var(--beam)}
+.power-head {left:50%;top:9%;color:var(--beam);padding:.4cqw 1.45cqw;border:1px solid #3a647a;font-size:2.02cqw}
+.power-tip {border:2px solid white;background:#00c8ff38;width:3cqw;height:3cqw;box-shadow:0 0 1.2cqw cyan,inset 0 0 1cqw #6bdeff;padding:0;border-radius:50%}
+.power-tip:after {content:"";position:absolute;inset:34%;background:white;border-radius:50%}
+@media(max-width:640px),(max-height:520px) and (min-aspect-ratio:3/2) {
+  #link:not(.trace-mode) .chapters button {grid-column:span 4}
+  .bank-values {right:2.8%;font-size:2.19cqw;padding:2.3cqw 1.6cqw;width:37%}
+  .bank-values span {font-size:2cqw}
+  .bank-values div {padding:1.15cqw 0}
+  .bank-values b {font-size:2.36cqw}
+  .bank-values .fill+div {font-size:2.02cqw}
+  .bank-values .fill+div b {font-size:2.04cqw}
+  .bank-values.areas {font-size:2.08cqw}
+  .bank-values.areas strong {font-size:4cqw}
+  .pitch,.power-head {font-size:2.6cqw}
+  .power-tip {width:4cqw;height:4cqw;border-width:1px}
+  .budget-row {width:99%;left:.5%;bottom:2.5%}
+  .budget-row div {font-size:2.15cqw}
+  .budget-row b {font-size:2.23cqw}
+  .budget-row em {font-size:2.1cqw}
+  .budget-row div:after {display:none}
+  .budget-row div {gap:.7cqw}
+}
+
+:root:has(#link [data-step]:target) {scroll-behavior:auto}
+#link [data-step][id] {scroll-margin-top:min(69vh,660px)}
+@media(max-width:640px) {
+  #link [data-step][id] {scroll-margin-top:min(73vh,calc(53vw + 212px))}
+  #link .stage:has(.budget-row) {margin-bottom:128px}
+  .array-info:has(.budget-row) {overflow:visible}
+  .budget-row {top:99%;height:119px;bottom:auto;left:3.6%;width:92.8%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;padding:3px}
+  .budget-row:has(:nth-child(4):last-child) {grid-template-columns:1fr 1fr}
+  .budget-row div,.budget-row em {font-size:10px}
+  .budget-row b {font-size:12px}
+  .budget-row div {gap:2px;border-radius:4px;line-height:1.15}
+  .power-head {font-size:11px;padding:2px 7px}
+  #link .route-bar span {font-size:clamp(.54rem,2.34vw,.7rem);letter-spacing:-.01em}
+  .route-bar span:after {content:''}
 }

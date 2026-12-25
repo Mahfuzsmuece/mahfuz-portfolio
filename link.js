@@ -133,8 +133,8 @@ async function createRenderer(){
 const chapters=[{"title":"One fiber, eight data streams","body":"Eight lasers feed one external fiber. The receiver separates the wavelengths and recovers eight streams.","metric":"8 wavelengths × 200 Gb/s = 1.6 Tb/s per full fiber","tags":[["GPU A",-8.4,2.85,5.02,25,15],["GPU B",8.4,2.85,5.02,76,15],["One WDM fiber",0,-4.34,0.17,50,86]]},
 {"title":"What the GPU sends","body":"The GPU loads 16 FP32 values from HBM, doubles each in parallel and sends the 64-byte result.","metric":"16 × 32 bits = 64 B   ·   16 multiplies   ·   8 B per wavelength","tags":[["HBM",-10.3,1.715,5.17,31,73],["GPU",-8.395,2.85,5,77,27]]},
 {"title":"From the GPU to eight drivers","body":"The electronic die stripes the result across eight drivers. Four UCIe ports can feed one full fiber.","metric":"4 × 512 Gb/s = 2.048 Tb/s electrical capacity   ·   1.6 Tb/s optical","tags":[["4 × UCIe",-8.395,0.816,4.89,18,15],["TX electronics",-8.395,-0.13,3.15,79,51],["Copper",-8.54,0.13,2.6,19,77]]},
-{"title":"25 fibers carry 196 wavelength channels","body":"The same eight wavelengths can repeat on different fibers. The last fiber uses four, leaving four spare.","metric":"24 × 1.6 + 0.8 = 39.2 Tb/s raw one way   ·   28 fibers at 90% payload efficiency","tags":[["24 full fibers",0,0.18,-4.48,32,12],["4 active + 4 spare",0,-2.768,-4.48,65,87]]},
-{"title":"Two ways to write bits with light","body":"A Mach–Zehnder modulator splits and recombines light. Other lanes use rings. Each lane uses one modulator.","metric":"PAM4   ·   100 GBd × 2 bits per symbol = 200 Gb/s   ·   modeled TX loss 3 dB","tags":[["MZM arms",-8.925,-1.668,2.28,64,21],["TX ring",-8.22,-2.014,2.28,79,79],["Driver",-10.39,-1.605,2.35,16,21]]},
+{"title":"25 fibers carry 196 wavelength channels","body":"The same eight wavelengths can repeat on different fibers. The last fiber uses four, leaving four spare.","metric":"24 × 1.6 + 0.8 = 39.2 Tb/s raw one way   ·   28 fibers at 90% payload efficiency","tags":[["24 full fibers",0,0.18,-4.48,15,14],["4 active + 4 spare",0,-2.768,-4.48,65,87]]},
+{"title":"Two ways to write bits with light","body":"A Mach–Zehnder modulator splits and recombines light. Other lanes use rings. Each lane uses one modulator.","metric":"PAM4   ·   100 GBd × 2 bits per symbol = 200 Gb/s   ·   modeled TX loss 3 dB","tags":[["MZM arms",-8.925,-1.668,2.28,64,25],["TX ring",-8.22,-2.014,2.28,79,79],["Driver",-10.39,-1.605,2.35,16,25]]},
 {"title":"Follow one wavelength from its laser","body":"Each on-chip laser supplies one carrier. Its input taper transfers light into a silicon waveguide.","metric":"10 mW per carrier   ·   50 fJ of emitted light per raw bit","tags":[]},
 {"title":"The TX ring encodes the data","body":"A voltage tunes the ring. Four optical levels carry two bits in each symbol. The glow tracks mean power.","metric":"8 bytes = 64 bits = 32 PAM4 symbols per wavelength","tags":[]},
 {"title":"Two nano-mirrors turn the beam downward","body":"The first NMC turns light into the HCVW. The lower NMC sends it back along a silicon guide.","metric":"0.311 dB per vertical link   ·   isolated simulation at 1550 nm","tags":[]},
@@ -181,7 +181,7 @@ function setupPanel(i){
   if(i===1){
     panel.innerHTML='<div class="gpu-math"><span>16 × FP32</span><b></b><div>'+('<i></i>'.repeat(16))+'</div></div>';
   }else if(i===3||i===4){
-    panel.innerHTML='<div class="wdm-read">'+(i===3?'8 λ × 200 Gb/s per full fiber':'MZM · 7.586 → 3.802 mW · 3 dB')+'</div>';
+    panel.innerHTML='<div class="wdm-read">'+(i===3?'8 λ × 200 Gb/s = 1.6 Tb/s':'MZM · 7.586 → 3.802 mW · 3 dB')+'</div>';
   }else if(i>=5&&i<=12){
     panel.innerHTML='<div class="watts'+([7,11].includes(i)?' vertical':'')+'"><div><span></span><strong></strong></div><div><span>Stage loss</span><strong></strong></div><div><span>From laser</span><strong></strong></div><i></i></div><div class="spot-reading"></div>';
   }else if(i===15){
@@ -592,7 +592,7 @@ function videoPlayer(){
   helper.textContent='Select a stage to jump ahead';
   canvas.hidden=true;fallback.hidden=false;fallback.muted=true;
   if(!limited)fallback.preload='metadata';
-  fallback.src='photonic-link.mp4?v=wdm18';
+  fallback.src='photonic-link.mp4?v=wdm19';
   fallback.addEventListener('loadedmetadata',()=>{fallback.currentTime=tourTime;updateVideo();requestRefresh()},{once:true});
   fallback.addEventListener('error',()=>{setPlaying(false);motion.hidden=true;root.classList.add('still');helper.textContent='Select a stage to read the signal path';});
   ready=true;updateVideo();requestRefresh();

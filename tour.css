@@ -47,7 +47,7 @@ h1 {font-size:min(5.19vw,79px);letter-spacing:-.068em;line-height:1.015; margin-
 .paused path+path,.large [data-expand] path+path {display:block}
 .stage {position:relative;isolation:isolate;aspect-ratio:16/9;flex-shrink:0;user-select:none;margin:0}
 .stage::before,.stage canvas,.stage video,.annotations {position:absolute;inset:0;width:100%;height:100%}
-.stage::before {content:"";background:url("photonic-link.jpg?v=wdm18") center/cover;z-index:-1}
+.stage::before {content:"";background:url("photonic-link.jpg?v=wdm19") center/cover;z-index:-1}
 .stage canvas {touch-action:pan-y;cursor:grab}
 .stage canvas:active {cursor:grabbing}
 .stage::before,.stage canvas,.stage video {
@@ -150,7 +150,7 @@ aside dd {font-weight:550;color:#005d78;letter-spacing:-.05em}
   .signals {gap:11px}
   .signals span {gap:5px}
   .signals span::before {width:11px}
-  #link .stage {width:108%;margin-block:5px}
+  #link .stage {width:100%;margin-block:5px}
   .callout,.large .callout {font-size:clamp(10px,2.7vw,12px);padding:2px 5px}
   .chapters {grid-template-columns:1fr .82fr 1.18fr;font-size:.8rem;gap:2px 6px;margin-top:0}
   #link .chapters button {min-height:39px}
@@ -338,7 +338,8 @@ html:not(.js) .route-bar span::after{content:none}
   .watts.vertical {width:36%;left:3%;padding:1.5cqw}
   .watts.vertical div:first-child strong {font-size:2.6cqw}
   .watts.vertical span {font-size:2.28cqw}
-  .spot-reading,.wdm-read {font-size:2.48cqw}
+  .spot-reading,.wdm-read {font-size:2.65cqw}
+  .wdm-read {top:2%;padding:.9cqw 1.9cqw}
   .energy-reading {width:51%;padding:2cqw}
   .energy-reading div {font-size:2.56cqw}
   .energy-reading strong {font-size:4cqw}
